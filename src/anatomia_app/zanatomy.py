@@ -130,6 +130,12 @@ SOURCE_FILES: tuple[SourceFile, ...] = (
         "47c73bd1a7557f49fa5a2c02561ce6ca4ac0169066ab76fc6a6351835f5d185f",
         1_746,
     ),
+    SourceFile(
+        "hra-female-united-v1.5.glb",
+        "https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb",
+        "472567a56896b9b7890508da6501fbf858e56aaa30745365f7a71ade782b529c",
+        211_624_968,
+    ),
 )
 
 SYSTEM_FILES = tuple(item for item in SOURCE_FILES if item.system)
@@ -254,8 +260,9 @@ def install(data_dir: Path = BUNDLED_DATA_DIR, progress: ProgressCallback | None
     report = coverage_report(data_dir)
     metadata = {
         "schema_version": 2,
-        "atlas": "Z-Anatomy",
+        "atlas": "Z-Anatomy masculino + HRA feminino",
         "atlas_version": ATLAS_VERSION,
+        "female_atlas_version": "HRA united-female v1.5",
         "export_commit": EXPORT_COMMIT,
         "terminology": TERMINOLOGY_VERSION,
         "terminology_commit": TERMINOLOGY_COMMIT,
@@ -531,6 +538,9 @@ def build_lod_cache(
             np.savez_compressed(output, **arrays)
         partial.replace(destination)
         outputs.append(destination)
+    from .hra_female import build_lod_cache as build_hra_lod_cache
+
+    outputs.append(build_hra_lod_cache(data_dir, cell_limit, progress))
     return tuple(outputs)
 
 
@@ -706,7 +716,7 @@ def coverage_report(data_dir: Path) -> dict[str, Any]:
             "Cobertura representa as malhas existentes na revisão da fonte, não toda entidade da TA2.",
             "Descrições textuais da fonte são majoritariamente Wikipédia em inglês e não equivalem a revisão clínica.",
             "A própria fonte Z-Anatomy declara estruturas ausentes e validação final pendente.",
-            "O modelo representa anatomia masculina; modelo feminino completo ainda não está disponível na fonte.",
+            "O Z-Anatomy representa o modelo masculino; o modelo feminino independente é fornecido separadamente pelo HRA.",
         ],
     }
 
@@ -823,7 +833,7 @@ def _console_progress(completed: int, total: int, name: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Gerencia o atlas moderno Z-Anatomy")
+    parser = argparse.ArgumentParser(description="Gerencia os modelos anatômicos masculino e feminino")
     parser.add_argument(
         "ação",
         choices=("instalar", "verificar", "otimizar", "status", "relatorio"),
@@ -842,14 +852,23 @@ def main(argv: list[str] | None = None) -> int:
     elif args.ação == "relatorio":
         print(json.dumps(coverage_report(args.destino), ensure_ascii=False, indent=2))
     else:
+        from .hra_female import HRA_STRUCTURE_COUNT, lod_cache_path as hra_lod_cache_path
+
         present = sum((args.destino / item.name).is_file() for item in SOURCE_FILES)
         lightweight = sum(
             lod_cache_path(args.destino, item, LIGHTWEIGHT_CELL_LIMIT).is_file()
             for item in SYSTEM_FILES
         )
+        female_lightweight = hra_lod_cache_path(
+            args.destino, LIGHTWEIGHT_CELL_LIMIT
+        ).is_file()
         print(f"Arquivos: {present}/{len(SOURCE_FILES)}")
-        print(f"Cache do modo leve: {lightweight}/{len(SYSTEM_FILES)}")
-        print(f"Estruturas esperadas: {STRUCTURE_COUNT}")
+        print(
+            f"Cache do modo leve: {lightweight + int(female_lightweight)}/"
+            f"{len(SYSTEM_FILES) + 1}"
+        )
+        print(f"Estruturas masculinas esperadas: {STRUCTURE_COUNT}")
+        print(f"Estruturas femininas esperadas: {HRA_STRUCTURE_COUNT}")
         print(f"Instalado: {'sim' if is_installed(args.destino) else 'não'}")
     return 0
 

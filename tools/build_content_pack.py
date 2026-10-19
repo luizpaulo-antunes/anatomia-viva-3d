@@ -6,6 +6,7 @@ import json
 import zipfile
 from pathlib import Path
 
+from anatomia_app.hra_female import HRA_STRUCTURE_COUNT
 from anatomia_app.zanatomy import SOURCE_FILES, STRUCTURE_COUNT, verify_files
 
 
@@ -37,6 +38,8 @@ def build(version: str, output_dir: Path, release_tag: str) -> tuple[Path, Path]
         "content_version": version,
         "atlas_version": "2026.09",
         "structure_count": STRUCTURE_COUNT,
+        "female_structure_count": HRA_STRUCTURE_COUNT,
+        "models": ("masculino", "feminino"),
     }
     with zipfile.ZipFile(
         archive,

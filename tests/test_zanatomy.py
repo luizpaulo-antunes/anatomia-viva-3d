@@ -67,7 +67,11 @@ def test_source_manifest_is_pinned_and_complete() -> None:
     assert STRUCTURE_COUNT == 2827
     assert len([item for item in SOURCE_FILES if item.system]) == 7
     assert all(len(item.sha256) == 64 and item.size > 0 for item in SOURCE_FILES)
-    assert all("/8ca3b742" in item.url for item in SOURCE_FILES if item.name != "TA2.csv")
+    assert all(
+        "/8ca3b742" in item.url
+        for item in SOURCE_FILES
+        if item.name not in {"TA2.csv", "hra-female-united-v1.5.glb"}
+    )
 
 
 def test_ta2_reader_supports_quoted_semicolon_export(tmp_path) -> None:

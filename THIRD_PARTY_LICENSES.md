@@ -58,7 +58,7 @@ Atribuição: “BodyParts3D, © The Database Center for Life Science licensed u
 
 ## NIH/HuBMAP Human Reference Atlas
 
-O aplicativo inclui um subconjunto reprodutivo feminino derivado do objeto de referência `united-female` v1.5. O arquivo original não é redistribuído integralmente: o processo reproduzível em `tools/extract_female_reference.py` extrai somente 20 grupos selecionáveis, mantém as proporções da fonte e aplica uma transformação uniforme de registro pélvico ao atlas principal.
+O aplicativo inclui como modelo feminino independente o objeto de referência integral `united-female` v1.5. O GLB de aproximadamente 202 MiB é redistribuído sem mesclar suas malhas com o Z-Anatomy e é carregado em seu espaço de coordenadas original.
 
 - Portal: https://humanatlas.io/3d-reference-library
 - Objeto usado: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.5/assets/3d-vh-f-united.glb
@@ -67,4 +67,4 @@ O aplicativo inclui um subconjunto reprodutivo feminino derivado do objeto de re
 - Repositório de releases históricas: https://github.com/hubmapconsortium/ccf-releases
 - Licença dos objetos de referência: CC BY 4.0, conforme os metadados do HRA
 
-Cada estrutura derivada informa no aplicativo a fonte, a revisão, o perfil feminino e a licença. O alinhamento serve à comparação educacional e não deve ser interpretado como registro clínico individual.
+Cada uma das 888 estruturas informa no aplicativo a fonte, a revisão, o sexo do modelo, a licença e o identificador FMA/UBERON disponível. A cobertura e a granularidade do HRA não são iguais às do Z-Anatomy; nenhuma lacuna feminina é preenchida com geometria masculina.

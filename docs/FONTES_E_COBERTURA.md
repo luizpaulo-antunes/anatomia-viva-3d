@@ -26,9 +26,9 @@ A TA2 é o padrão internacional da IFAA/FIPAT para anatomia humana adulta. Foi 
 
 ### NIH/HuBMAP Human Reference Atlas
 
-O HRA complementa o perfil feminino com 20 grupos reprodutivos e pélvicos extraídos do objeto `united-female` v1.5: útero e colo, ovários, tubas uterinas, vagina, suportes ligamentares e vasos uterinos. A extração fixa o SHA-256 da fonte e aplica somente escala uniforme, rotação de eixos e translação calculadas pelos envelopes da pelve óssea dos dois atlas. As proporções dos órgãos não são deformadas. Fonte, revisão, sexo e licença CC BY 4.0 aparecem em cada item.
+O objeto integral `united-female` v1.5 constitui um segundo atlas, independente do masculino. Suas 888 malhas permanecem no espaço de coordenadas do Visible Human Female e abrangem os sistemas tegumentar, nervoso, muscular, reprodutor, digestório, urinário, circulatório, respiratório, linfático e esquelético. O SHA-256 do GLB é fixado e fonte, revisão, sexo, licença CC BY 4.0 e identificador ontológico aparecem em cada item.
 
-O perfil feminino é explicitamente um **complemento reprodutivo**, não um corpo feminino completo. As estruturas comuns continuam vindo do Z-Anatomy; o seletor impede a sobreposição involuntária das anatomias reprodutivas masculina e feminina, exceto no modo comparativo solicitado pelo usuário.
+Ao alternar o seletor, o aplicativo remove da cena todas as malhas, pesquisas e índices do sexo anterior antes de carregar o novo atlas. Não há registro espacial, sobreposição ou compartilhamento de estruturas entre os modelos. A cobertura do HRA é desigual — detalhada em encéfalo, vísceras e vasos, mas menor em músculos e ossos individualizados — e essa lacuna é mantida visível em vez de ser preenchida com anatomia masculina.
 
 ### BodyParts3D
 
@@ -43,7 +43,7 @@ anatomia-dados verificar
 anatomia-dados relatorio
 ```
 
-`verificar` recalcula SHA-256. `relatorio` lê os sete GLBs e a TA2 e informa:
+`verificar` recalcula o SHA-256 dos sete GLBs masculinos, do GLB feminino e dos arquivos terminológicos. `relatorio` audita a cobertura Z-Anatomy e informa:
 
 - contagem por sistema;
 - percentual de associação exata à TA2;
@@ -54,11 +54,11 @@ anatomia-dados relatorio
 
 ## Limites desta revisão
 
-- o modelo principal de corpo inteiro representa anatomia masculina; o perfil feminino complementa a região reprodutiva/pélvica;
+- os modelos masculino e feminino vêm de fontes e segmentações diferentes e não devem ser comparados como se tivessem a mesma granularidade;
 - não representa variações anatômicas populacionais e individuais;
 - “estrutura selecionável” não equivale a “órgão” ou “músculo único”;
 - descrições da fonte estão majoritariamente em inglês, são usadas apenas na auditoria de cobertura e não constituem revisão clínica;
 - parte da geometria possui origem histórica anterior à revisão do repositório;
-- o complemento HRA usa registro pélvico educacional e não equivale a registro clínico ou individual.
+- nenhum dos modelos representa variações anatômicas individuais nem equivale a registro clínico.
 
 O objetivo não é afirmar uma perfeição inexistente. É oferecer o atlas aberto mais amplo e recente compatível com o aplicativo, tornar cada decisão auditável e permitir substituir ou complementar fontes sem reescrever a interface.

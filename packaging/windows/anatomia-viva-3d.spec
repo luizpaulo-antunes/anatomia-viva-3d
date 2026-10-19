@@ -9,22 +9,20 @@ atlas_root = project_root / "data" / "zanatomy"
 
 required_files = list(atlas_root.glob("*.glb"))
 lightweight_files = list(atlas_root.glob("lod-v*-2000-*.glb.npz"))
+female_lightweight = atlas_root / "lod-v1-hra-female-v1.5-2000.npz"
 if (
-    len(required_files) != 7
+    len(required_files) != 8
     or len(lightweight_files) != 7
+    or not female_lightweight.is_file()
     or not (atlas_root / "TA2.csv").is_file()
 ):
     raise SystemExit(
-        "O pacote completo exige os sete sistemas Z-Anatomy e o cache leve. "
+        "O pacote completo exige os modelos masculino e feminino e seus caches leves. "
         "Execute 'anatomia-dados instalar' e 'anatomia-dados otimizar' antes do build."
     )
 
 datas = [
     (str(atlas_root), "data/zanatomy"),
-    (
-        str(source_root / "anatomia_app" / "data" / "female_reproductive_v1_5.npz"),
-        "anatomia_app/data",
-    ),
     (str(project_root / "README.md"), "."),
     (str(project_root / "LICENSE"), "."),
     (str(project_root / "THIRD_PARTY_LICENSES.md"), "."),

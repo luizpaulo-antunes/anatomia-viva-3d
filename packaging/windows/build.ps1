@@ -26,6 +26,7 @@ if (-not $SkipDataPreparation) {
     python -m anatomia_app.zanatomy instalar --destino "data\zanatomy"
     python -m anatomia_app.zanatomy verificar --destino "data\zanatomy"
     python -m anatomia_app.zanatomy otimizar --destino "data\zanatomy"
+    python -c "from pathlib import Path; from anatomia_app.hra_female import HRA_STRUCTURE_COUNT, load_atlas; atlas = load_atlas(Path('data/zanatomy'), 2000); assert atlas.structure_count == HRA_STRUCTURE_COUNT"
 }
 
 python "tools\build_content_pack.py" --version $Version --output "release"

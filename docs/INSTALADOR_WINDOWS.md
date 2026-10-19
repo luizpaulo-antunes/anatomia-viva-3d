@@ -4,14 +4,14 @@ O pacote final é publicado como `AnatomiaViva3D-Windows.zip`, com uma cópia ve
 
 Download permanente da versão mais recente: [AnatomiaViva3D-Windows.zip](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/latest/download/AnatomiaViva3D-Windows.zip).
 
-O Setup instala por usuário, sem exigir privilégios de administrador, cria atalhos e registra um desinstalador. Python, PySide6, PyVista, VTK e DracoPy são incluídos pelo PyInstaller. Os sete sistemas do atlas Z-Anatomy, com 2.827 malhas, e o complemento reprodutivo feminino HRA, com 20 grupos, também são incluídos; o uso normal funciona offline.
+O Setup instala por usuário, sem exigir privilégios de administrador, cria atalhos e registra um desinstalador. Python, PySide6, PyVista, VTK e DracoPy são incluídos pelo PyInstaller. O modelo masculino Z-Anatomy com 2.827 malhas e o modelo feminino HRA com 888 malhas próprias também são incluídos; o uso normal funciona offline.
 
 ## Atualizações após a instalação
 
 O menu **Dados → Instalar/atualizar atlas moderno…** instala a revisão compatível fixada pela versão do aplicativo. O programa:
 
 1. informa a revisão, o número de estruturas e o tamanho;
-2. baixa os GLBs, a TA2, o léxico, as definições e a licença das revisões fixadas;
+2. baixa os sete GLBs masculinos, o GLB feminino integral, a TA2, o léxico, as definições e as licenças das revisões fixadas;
 3. confere tamanho e SHA-256 de cada arquivo;
 4. gera a auditoria de cobertura;
 5. ativa os dados no perfil do usuário e preserva os dados embutidos como fallback.
@@ -22,7 +22,7 @@ No Windows, os pacotes ficam em `%LOCALAPPDATA%\AnatomiaViva3D\zanatomy`. Uma no
 
 Depois que o código for enviado ao GitHub, abra **Actions → Build Windows installer → Run workflow**. O ZIP ficará disponível como Artifact.
 
-Ao criar e enviar uma tag como `v0.4.3`, o mesmo workflow cria ou atualiza uma GitHub Release e anexa o ZIP automaticamente.
+Ao criar e enviar uma tag como `v0.4.4`, o mesmo workflow cria ou atualiza uma GitHub Release e anexa o ZIP automaticamente.
 
 ## Build em um computador Windows
 

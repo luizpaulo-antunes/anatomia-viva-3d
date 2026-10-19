@@ -33,7 +33,7 @@ from .atlas import AtlasModel
 from .catalog import STRUCTURES, Structure
 from .bodyparts3d import current_attribution, is_installed, load_meshes, model_label
 from .geometry import BONE_COLOR, MUSCLE_COLOR, build_demo_meshes
-from .female_reference import add_female_reference
+from .hra_female import HRA_STRUCTURE_COUNT, load_atlas as load_hra_female
 from .zanatomy import (
     ATLAS_VERSION,
     TOTAL_DOWNLOAD_SIZE,
@@ -392,11 +392,9 @@ class AnatomyWindow(QMainWindow):
         modern = installed_zanatomy_dir()
         if modern is not None:
             try:
-                return add_female_reference(
-                    load_zanatomy(
-                        modern,
-                        max_cells_per_structure=max_cells_per_structure,
-                    )
+                return load_zanatomy(
+                    modern,
+                    max_cells_per_structure=max_cells_per_structure,
                 )
             except (OSError, RuntimeError, ValueError):
                 pass
@@ -520,14 +518,13 @@ class AnatomyWindow(QMainWindow):
             action.triggered.connect(lambda _checked=False, value=system: self._show_system(value))
             toolbar.addAction(action)
         toolbar.addSeparator()
-        toolbar.addWidget(QLabel(" Perfil reprodutivo: "))
+        toolbar.addWidget(QLabel(" Modelo anatômico: "))
         self.profile_selector = QComboBox()
         self.profile_selector.addItem("Masculino", "masculino")
         self.profile_selector.addItem("Feminino", "feminino")
-        self.profile_selector.addItem("Ambos (comparar)", "ambos")
         self.profile_selector.setToolTip(
-            "Alterna somente as estruturas específicas dos sistemas reprodutivos; "
-            "as estruturas comuns permanecem visíveis."
+            "Troca todo o atlas. Os modelos masculino e feminino são independentes "
+            "e nunca são sobrepostos."
         )
         self.profile_selector.currentIndexChanged.connect(self._change_anatomical_profile)
         toolbar.addWidget(self.profile_selector)
@@ -798,11 +795,16 @@ class AnatomyWindow(QMainWindow):
         )
 
     def _replace_model(self, atlas: AtlasModel) -> None:
-        if atlas.label.startswith("Z-Anatomy") and not any(
-            structure.anatomical_profile == "feminino"
-            for structure in atlas.structures
-        ):
-            atlas = add_female_reference(atlas)
+        if atlas.label.startswith("Z-Anatomy"):
+            self.anatomical_profile = "masculino"
+            self.profile_selector.blockSignals(True)
+            self.profile_selector.setCurrentIndex(0)
+            self.profile_selector.blockSignals(False)
+        elif atlas.label.startswith("HRA feminino"):
+            self.anatomical_profile = "feminino"
+            self.profile_selector.blockSignals(True)
+            self.profile_selector.setCurrentIndex(1)
+            self.profile_selector.blockSignals(False)
         if self.plotter.iren is not None:
             self.plotter.disable_picking()
         self.plotter.clear()
@@ -860,13 +862,13 @@ class AnatomyWindow(QMainWindow):
     def _update_anatomy_content(self) -> None:
         existing = installed_zanatomy_dir()
         if existing is not None:
-            if self.atlas.label.startswith("Z-Anatomy"):
+            if self.atlas.label.startswith(("Z-Anatomy", "HRA feminino")):
                 QMessageBox.information(
                     self,
-                    "Atlas moderno instalado",
-                    f"A revisão Z-Anatomy {ATLAS_VERSION} já está instalada e íntegra, "
-                    f"com {len(self.meshes)} estruturas carregadas. Novas revisões serão "
-                    "publicadas junto às próximas versões do aplicativo.",
+                    "Modelos completos instalados",
+                    f"O modelo masculino Z-Anatomy {ATLAS_VERSION} e o modelo feminino "
+                    f"HRA com {HRA_STRUCTURE_COUNT} estruturas estão instalados e íntegros. "
+                    "Use o seletor Modelo anatômico para alternar entre eles.",
                 )
                 return
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
@@ -887,8 +889,9 @@ class AnatomyWindow(QMainWindow):
         answer = QMessageBox.question(
             self,
             "Instalar atlas moderno",
-            f"O atlas Z-Anatomy {ATLAS_VERSION} contém 2.827 estruturas em sete "
-            f"sistemas e ocupa {size_mb:.0f} MB para download. Deseja instalar agora?",
+            f"A biblioteca contém dois modelos independentes: masculino Z-Anatomy "
+            f"com 2.827 estruturas e feminino HRA com {HRA_STRUCTURE_COUNT}. O download "
+            f"ocupa aproximadamente {size_mb:.0f} MB. Deseja instalar agora?",
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
@@ -932,7 +935,7 @@ class AnatomyWindow(QMainWindow):
                     progress=optimize_report,
                 )
             progress.setRange(0, 0)
-            progress.setLabelText("Decodificando as 2.827 estruturas 3D…")
+            progress.setLabelText("Decodificando o modelo masculino inicial…")
             QApplication.processEvents()
             atlas = load_zanatomy(
                 installed_dir,
@@ -951,8 +954,9 @@ class AnatomyWindow(QMainWindow):
         QMessageBox.information(
             self,
             "Biblioteca atualizada",
-            f"O atlas Z-Anatomy {ATLAS_VERSION} foi instalado com 2.827 estruturas. "
-            "A cobertura e as licenças podem ser consultadas no menu Dados.",
+            f"Os modelos independentes foram instalados: masculino com 2.827 estruturas "
+            f"e feminino com {HRA_STRUCTURE_COUNT}. A cobertura e as licenças podem ser "
+            "consultadas no menu Dados.",
         )
 
     def _show_model_credits(self) -> None:
@@ -1102,23 +1106,44 @@ class AnatomyWindow(QMainWindow):
         profile = self.profile_selector.currentData()
         if not profile or profile == self.anatomical_profile:
             return
-        camera_position = self.plotter.camera_position
-        self._restore_structure_opacities()
-        if self.selected_id and not anatomical_profile_allows(
-            self.catalog[self.selected_id], profile
-        ):
-            self.selected_id = None
-            self.tree.clearSelection()
-            self._show_welcome()
-        self.anatomical_profile = profile
-        self._show_system(None)
-        self.plotter.camera_position = camera_position
-        self._filter_tree(self.search.text())
-        self.plotter.render()
-        labels = {"masculino": "masculino", "feminino": "feminino", "ambos": "comparativo"}
+        data_dir = installed_zanatomy_dir()
+        if data_dir is None:
+            QMessageBox.warning(
+                self,
+                "Modelos completos não instalados",
+                "Instale a biblioteca em Dados → Instalar/atualizar atlas moderno antes de trocar o modelo.",
+            )
+            self.profile_selector.blockSignals(True)
+            self.profile_selector.setCurrentIndex(0 if self.anatomical_profile == "masculino" else 1)
+            self.profile_selector.blockSignals(False)
+            return
+        previous = self.anatomical_profile
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         self.statusBar().showMessage(
-            f"Perfil reprodutivo {labels[profile]} ativo • enquadramento preservado"
+            "Carregando o modelo feminino independente…"
+            if profile == "feminino"
+            else "Carregando o modelo masculino independente…"
         )
+        QApplication.processEvents()
+        try:
+            self.anatomical_profile = profile
+            if profile == "feminino":
+                atlas = load_hra_female(
+                    data_dir, max_cells_per_structure=self.render_cell_limit
+                )
+            else:
+                atlas = load_zanatomy(
+                    data_dir, max_cells_per_structure=self.render_cell_limit
+                )
+            self._replace_model(atlas)
+        except (OSError, RuntimeError, ValueError) as error:
+            self.anatomical_profile = previous
+            self.profile_selector.blockSignals(True)
+            self.profile_selector.setCurrentIndex(0 if previous == "masculino" else 1)
+            self.profile_selector.blockSignals(False)
+            QMessageBox.critical(self, "Falha ao trocar o modelo anatômico", str(error))
+        finally:
+            QApplication.restoreOverrideCursor()
 
     def _view_frustum(self):
         """Build a bounds tester for the camera's current visible 3D volume."""
