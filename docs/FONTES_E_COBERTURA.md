@@ -62,3 +62,15 @@ anatomia-dados relatorio
 - nenhum dos modelos representa variações anatômicas individuais nem equivale a registro clínico.
 
 O objetivo não é afirmar uma perfeição inexistente. É oferecer o atlas aberto mais amplo e recente compatível com o aplicativo, tornar cada decisão auditável e permitir substituir ou complementar fontes sem reescrever a interface.
+
+## Referências para a separação dos modelos
+
+O [Human Atlas](https://github.com/ashemag/human-atlas) exemplifica a organização de camadas e distingue conceitos nomeados de malhas selecionáveis. O [BoneHub Educational Atlas](https://github.com/BoneHub/Educational-Atlas) mantém inventários masculino e feminino de ossos segmentados. O Anatomia Viva carrega cada referência em uma cena própria e mostra no painel de detalhes a origem da geometria.
+
+A pele masculina provém do [HRA skin-male](https://doi.org/10.48539/HBM953.DCMN.563). A vista óssea feminina usa o conjunto feminino do BoneHub. A vista muscular usa somente as malhas femininas de pelve e membros inferiores derivadas de [Andreassen et al.](https://doi.org/10.1038/s41597-022-01905-2). O BoneHub agrupa alguns ossos numa única malha, como as falanges de um dedo.
+
+### Cobertura do sistema nervoso
+
+A referência masculina Z-Anatomy inclui 580 malhas classificadas no sistema nervoso. A feminina HRA inclui 362: há estruturas do encéfalo, medula, olhos e nervos ópticos. A contagem inclui regiões e componentes dos órgãos dos sentidos. Na referência independente [REVA / SPARC 543](https://doi.org/10.26275/40qf-1rhi), 44 trajetos cervicais, torácicos e de ramos associados foram digitalizados em uma dissecção feminina. A espessura dos tubos é uma escolha gráfica. Os nervos periféricos dos membros ainda têm cobertura incompleta. Segundo os [metadados do encéfalo feminino HRA](https://github.com/hubmapconsortium/hra-kg/blob/main/digital-objects/ref-organ/brain-female/v1.4/raw/metadata.yaml), a própria fonte ajustou regiões do Allen Brain Atlas ao corpo de referência.
+
+Na série feminina do BoneHub, a tomografia apresenta truncamento no cotovelo direito. Úmero, rádio e ulna direitos têm cobertura parcial nessa região. O aplicativo indica essa limitação nas estruturas afetadas. [Limitações da aquisição BoneHub](https://huggingface.co/datasets/BoneHub/visible-human-3d-models#known-limitations).

@@ -4,9 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "atlas-anatomia-3d"
-version = "0.4.4"
+version = "0.5.0"
 description = "Atlas anatômico 3D local para estudo"
 readme = "README.md"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
 requires-python = ">=3.10"
 dependencies = [
   "DracoPy>=2.2,<3",

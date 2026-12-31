@@ -9,6 +9,7 @@ import numpy as np
 
 from .atlas import AtlasModel
 from .catalog import Structure
+from .hra_female_supplement import STRUCTURE_COUNT as SUPPLEMENT_COUNT, load_parts
 from .study_content import build_study_content, portuguese_name
 from .zanatomy import (
     GLTF_TO_APP,
@@ -26,7 +27,8 @@ HRA_FILENAME = "hra-female-united-v1.5.glb"
 HRA_VERSION = "united-female v1.5"
 HRA_SOURCE_STRUCTURE_COUNT = 888
 HRA_EXCLUDED_GESTATIONAL_COUNT = 8
-HRA_STRUCTURE_COUNT = HRA_SOURCE_STRUCTURE_COUNT - HRA_EXCLUDED_GESTATIONAL_COUNT
+HRA_BASE_STRUCTURE_COUNT = HRA_SOURCE_STRUCTURE_COUNT - HRA_EXCLUDED_GESTATIONAL_COUNT
+HRA_STRUCTURE_COUNT = HRA_BASE_STRUCTURE_COUNT + SUPPLEMENT_COUNT
 HRA_SOURCE = "https://humanatlas.io/3d-reference-library"
 HRA_LICENSE = "CC BY 4.0 — NIH/HuBMAP Human Reference Atlas"
 LOD_SCHEMA = 2
@@ -468,6 +470,10 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
                 else study.region
             )
             extras = node.get("extras", {})
+            source_note = (
+                "Allen Human Brain Atlas; referência espelhada e ajustada pelo HRA ao corpo feminino"
+                if node["name"].startswith("Allen_") else f"NIH/HuBMAP HRA {HRA_VERSION}"
+            )
             structures.append(
                 Structure(
                     identifier,
@@ -483,7 +489,7 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
                         ("Identificador ontológico", extras.get("ontologyid", "Não informado")),
                         ("Identificador TA2", ta2_id or "Não associado automaticamente"),
                         ("Modelo anatômico", "Feminino — Visible Human Female"),
-                        ("Fonte geométrica", f"NIH/HuBMAP HRA {HRA_VERSION}"),
+                        ("Fonte geométrica", source_note),
                         ("Licença desta malha", HRA_LICENSE),
                     ),
                     region,
@@ -494,21 +500,28 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
     finally:
         if cache is not None:
             cache.close()
-    if len(structures) != HRA_STRUCTURE_COUNT:
+    if len(structures) != HRA_BASE_STRUCTURE_COUNT:
         raise ValueError(
-            f"A revisão HRA esperava {HRA_STRUCTURE_COUNT} estruturas, mas carregou {len(structures)}"
+            f"A revisão HRA v1.5 esperava {HRA_BASE_STRUCTURE_COUNT} estruturas, mas carregou {len(structures)}"
         )
+    for item, mesh, color in load_parts(max_cells_per_structure, ta2):
+        structures.append(item)
+        meshes[item.id] = mesh
+        colors[item.id] = color
+    if len(structures) != HRA_STRUCTURE_COUNT:
+        raise ValueError("O complemento feminino HRA v1.10 está incompleto.")
     return AtlasModel(
         meshes=meshes,
         structures=tuple(structures),
         label="Feminino — Human Reference Atlas",
-        version=HRA_VERSION,
+        version=f"{HRA_VERSION} + boca e discos v1.10",
         source=HRA_SOURCE,
         license_name=HRA_LICENSE,
         attribution="NIH/HuBMAP Human Reference Atlas",
-        revision=HRA_VERSION,
+        revision="united-female v1.5 e v1.10",
         coverage_note=(
             f"{HRA_STRUCTURE_COUNT} estruturas no espaço nativo do HRA feminino. "
+            f"A boca e a coluna incluem {SUPPLEMENT_COUNT} estruturas de united-female v1.10. "
             "O atlas inclui a superfície corporal e as estruturas internas segmentadas "
             "pela fonte. A cobertura de ossos e músculos é parcial. "
             f"As {HRA_EXCLUDED_GESTATIONAL_COUNT} malhas da referência gestacional "

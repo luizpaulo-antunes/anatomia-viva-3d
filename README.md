@@ -19,7 +19,7 @@ Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a bibliot
 ## O que há no aplicativo
 
 - rotação, zoom, deslocamento e vistas anatômicas predefinidas;
-- dois modelos independentes no aplicativo: **masculino com 2.827 malhas** e **feminino com 880 malhas**;
+- modelos masculino e feminino independentes, com busca, seleção e referências próprias;
 - seletor **Modelo anatômico: Masculino ou Feminino**; nunca há sobreposição ou reaproveitamento de estruturas entre os corpos;
 - ossos, articulações/ligamentos/fáscias, músculos, cardiovascular, linfático, nervoso e vísceras;
 - seleção pelo modelo ou pela árvore, com enquadramento anatômico regional estável;
@@ -35,20 +35,22 @@ Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a bibliot
 
 ## Cobertura anatômica
 
-A biblioteca contém dois atlas carregados separadamente, com nomes e sínteses didáticas em português e proveniência por estrutura. O modelo masculino usa as **2.827 malhas do Z-Anatomy**. O feminino usa o arquivo integral `united-female` v1.5 do Human Reference Atlas, com **880 malhas próprias** e identificadores FMA/UBERON quando fornecidos pela fonte. As definições em inglês não são mostradas como conteúdo de estudo.
+No painel esquerdo, escolha **Modelo anatômico** e depois **Referência 3D**. A busca e os filtros atuam apenas na referência aberta. Ao mudar de referência, o aplicativo substitui a cena, a árvore de estruturas e a seleção. Cada conjunto mantém a pose e as proporções de sua fonte.
 
-Das 888 malhas do arquivo HRA, oito pertencem a uma referência gestacional separada e ficam fora desta vista do corpo.
-
-O modelo feminino abre em **Superfície**, com a pele visível. Para ver através dela, escolha **Interior** ou um sistema, como **Órgãos**. Use **Superfície** para voltar ao rosto e ao contorno corporal.
-
-O seletor **Modelo anatômico** fica na barra superior. Ao trocar o sexo, o aplicativo descarrega o atlas atual e abre o outro em seu espaço de coordenadas original. Assim, uma busca no modelo feminino consulta exclusivamente estruturas femininas, e uma busca no masculino consulta exclusivamente estruturas masculinas.
-
-| Modelo independente | Fonte | Malhas selecionáveis |
+| Corpo | Referência disponível offline | Malhas selecionáveis |
 | --- | --- | ---: |
-| Masculino | Z-Anatomy 2026.09 | 2.827 |
-| Feminino | NIH/HuBMAP HRA `united-female` v1.5 | 880 |
+| Masculino | Anatomia interna · Z-Anatomy, em sete sistemas | 2.827 |
+| Masculino | Superfície · HRA Visible Human Male | 1 |
+| Feminino | Corpo e órgãos · HRA (v1.5 com complemento v1.10) | 949 |
+| Feminino | Esqueleto de corpo inteiro · BoneHub | 143 |
+| Feminino | Musculatura da pelve e dos membros inferiores · University of Denver | 76 |
+| Feminino | Nervos periféricos · REVA (trajetos digitalizados) | 44 |
 
-Os modelos têm granularidades diferentes. O HRA feminino é especialmente detalhado em sistema nervoso, órgãos internos, circulação e anatomia reprodutiva, mas possui menos músculos e ossos individualizados que o Z-Anatomy. A interface informa essa diferença em vez de preencher lacunas femininas com malhas masculinas.
+O esqueleto feminino inclui crânio, mandíbula, costelas, mãos e pés. Cada malha pode reunir mais de um osso. A aquisição original é parcial no cotovelo direito; as três peças afetadas estão identificadas. No corpo feminino HRA, **Interior** expõe as estruturas sob a pele e **Superfície** restaura a vista externa. O complemento da revisão v1.10 acrescenta 48 malhas de discos intervertebrais e seus núcleos e 21 de anatomia oral. As oito peças gestacionais separadas do corpo no GLB original ficam fora da cena.
+
+Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervos periféricos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. A árvore periférica completa dos membros, incluindo os nervos ciático, mediano e radial, ainda não está modelada no corpo feminino. A referência muscular feminina de Denver cobre a pelve e os membros inferiores. As contagens da tabela são por referência: algumas peças anatômicas aparecem em mais de uma delas.
+
+**Dados → Consultar terminologia anatômica (TA2)** abre os 7.297 registros da tabela de nomenclatura distribuída com o aplicativo. A consulta aceita nome em português, latim, inglês ou identificador, inclusive para termos sem representação 3D.
 
 Consulte [fontes e versões dos dados](docs/FONTES_E_COBERTURA.md) e [licenças de terceiros](THIRD_PARTY_LICENSES.md).
 
@@ -104,7 +106,7 @@ O primeiro comando de dados baixa a revisão fixada para `data/zanatomy`. Os arq
 | Deslocar câmera | arrastar com o botão direito |
 | Selecionar | clicar no modelo ou na lista |
 | Mostrar/ocultar | caixa ao lado da estrutura |
-| Trocar o corpo completo | seletor **Modelo anatômico** na barra superior |
+| Trocar o corpo completo | seletor **Modelo anatômico** no painel esquerdo |
 | Reenquadrar seleção | tecla **F** ou botão **Reenquadrar** |
 | Restaurar contexto | **Exibir todas as estruturas** |
 

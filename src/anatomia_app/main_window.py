@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from html import escape
 
 import pyvista as pv
@@ -10,6 +11,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
     QComboBox,
+    QDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -46,6 +48,7 @@ from .zanatomy import (
     installed_data_dir as installed_zanatomy_dir,
     load_atlas as load_zanatomy,
     recommended_cell_limit,
+    ta2_rows,
 )
 
 
@@ -79,18 +82,22 @@ SYSTEM_COLORS = {
 
 
 def anatomical_profile_allows(structure: Structure, profile: str) -> bool:
-    structure_profile = getattr(structure, "anatomical_profile", "comum")
-    return (
-        structure_profile == "comum"
-        or profile == "ambos"
-        or structure_profile == profile
-    )
+    return structure.anatomical_profile == profile
 
 
-def structure_is_visible_by_default(structure: Structure, profile: str) -> bool:
-    return anatomical_profile_allows(structure, profile) and (
-        profile != "feminino" or structure.is_body_surface
-    )
+def structure_is_visible_by_default(structure: Structure, profile: str, *, exterior: bool) -> bool:
+    return anatomical_profile_allows(structure, profile) and (not exterior or structure.is_body_surface)
+
+
+REFERENCES = {
+    "masculino": (("primary", "Anatomia interna · Z-Anatomy"), ("skin", "Superfície · HRA")),
+    "feminino": (
+        ("primary", "Corpo e órgãos · HRA"),
+        ("skeleton", "Esqueleto de corpo inteiro · BoneHub"),
+        ("muscles", "Musculatura da pelve e pernas"),
+        ("vagus", "Nervos periféricos · REVA"),
+    ),
+}
 
 
 class StructureActor:
@@ -360,7 +367,9 @@ class AnatomyWindow(QMainWindow):
         self.active_focus_bounds = None
         self.active_filter_bounds = None
         self.focus_context_ids: set[str] | None = None
-        self.anatomical_profile = "masculino"
+        self.anatomical_profile = self.atlas.anatomical_profile
+        self.reference = "primary" if self.atlas.label.startswith("Z-Anatomy") else "legacy"
+        self.has_skin = any(item.is_body_surface for item in self.structures)
         self._tree_updating = False
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
@@ -371,6 +380,7 @@ class AnatomyWindow(QMainWindow):
         self.setCentralWidget(splitter)
 
         self._create_toolbar()
+        self._sync_model_controls()
         self._populate_scene()
         self._populate_tree()
         self._show_welcome()
@@ -380,6 +390,8 @@ class AnatomyWindow(QMainWindow):
     def _legacy_atlas(meshes: dict[str, pv.PolyData], label: str) -> AtlasModel:
         structures = tuple(item for item in STRUCTURES if item.id in meshes)
         is_demo = label == "Demonstração"
+        if not is_demo:
+            structures = tuple(replace(item, anatomical_profile="masculino") for item in structures)
         return AtlasModel(
             meshes=meshes,
             structures=structures,
@@ -417,6 +429,17 @@ class AnatomyWindow(QMainWindow):
     def _build_navigation_panel(self) -> QWidget:
         panel = QWidget()
         layout = QVBoxLayout(panel)
+        layout.addWidget(QLabel("Modelo anatômico"))
+        self.profile_selector = QComboBox()
+        self.profile_selector.setPlaceholderText("Demonstração")
+        self.profile_selector.addItem("Masculino", "masculino")
+        self.profile_selector.addItem("Feminino", "feminino")
+        self.profile_selector.currentIndexChanged.connect(self._change_anatomical_profile)
+        layout.addWidget(self.profile_selector)
+        layout.addWidget(QLabel("Referência 3D"))
+        self.reference_selector = QComboBox()
+        self.reference_selector.currentIndexChanged.connect(self._change_reference)
+        layout.addWidget(self.reference_selector)
         title = QLabel("Estruturas anatômicas")
         title.setObjectName("panelTitle")
         layout.addWidget(title)
@@ -518,6 +541,7 @@ class AnatomyWindow(QMainWindow):
         self.exterior_action.setToolTip("Mostrar a pele do corpo feminino")
         self.exterior_action.triggered.connect(lambda: self._show_all(defaults_only=True))
         self.exterior_action.setVisible(False)
+        self.system_actions = {}
         layers = (
             ("Tudo", None),
             ("Ossos", "Sistema esquelético"),
@@ -525,6 +549,8 @@ class AnatomyWindow(QMainWindow):
             ("Vasos", "Sistema cardiovascular"),
             ("Nervos", "Sistema nervoso"),
             ("Órgãos", "Órgãos e vísceras"),
+            ("Linfático", "Sistema linfático"),
+            ("Articulações", "Articulações, ligamentos e fáscias"),
         )
         for label, system in layers:
             action = QAction(label, self)
@@ -532,17 +558,8 @@ class AnatomyWindow(QMainWindow):
             toolbar.addAction(action)
             if system is None:
                 self.all_systems_action = action
-        toolbar.addSeparator()
-        toolbar.addWidget(QLabel(" Modelo anatômico: "))
-        self.profile_selector = QComboBox()
-        self.profile_selector.addItem("Masculino", "masculino")
-        self.profile_selector.addItem("Feminino", "feminino")
-        self.profile_selector.setToolTip(
-            "Troca todo o atlas. Os modelos masculino e feminino são independentes "
-            "e nunca são sobrepostos."
-        )
-        self.profile_selector.currentIndexChanged.connect(self._change_anatomical_profile)
-        toolbar.addWidget(self.profile_selector)
+            else:
+                self.system_actions[system] = action
         toolbar.addSeparator()
         profile = " • modo leve" if self.render_cell_limit is not None else ""
         self.model_badge = QLabel(f"  Modelo: {self.model_source}{profile}  ")
@@ -563,6 +580,8 @@ class AnatomyWindow(QMainWindow):
         credits = QAction("Fonte, cobertura e licenças", self)
         credits.triggered.connect(self._show_model_credits)
         data_menu.addAction(credits)
+        terminology = data_menu.addAction("Consultar terminologia anatômica (TA2)…")
+        terminology.triggered.connect(self._show_terminology)
 
     def _populate_scene(self) -> None:
         blocks = pv.MultiBlock()
@@ -584,7 +603,7 @@ class AnatomyWindow(QMainWindow):
             specular_power=12,
             render=False,
         )
-        if self.anatomical_profile == "feminino":
+        if self.has_skin:
             # Use the continuous skin's point normals without asking PyVista
             # to duplicate and split every internal organ in the composite.
             self.atlas_actor.prop.interpolation = "phong"
@@ -597,7 +616,7 @@ class AnatomyWindow(QMainWindow):
             )
             self.actors[structure_id] = StructureActor(attributes)
             attributes.visible = structure_is_visible_by_default(
-                structure, self.anatomical_profile
+                structure, self.anatomical_profile, exterior=self.has_skin
             )
             self.block_ids[block_index] = structure_id
 
@@ -635,7 +654,7 @@ class AnatomyWindow(QMainWindow):
             item.setCheckState(
                 0,
                 Qt.CheckState.Checked
-                if structure_is_visible_by_default(structure, self.anatomical_profile)
+                if structure_is_visible_by_default(structure, self.anatomical_profile, exterior=self.has_skin)
                 else Qt.CheckState.Unchecked,
             )
             self.items[structure.id] = item
@@ -806,24 +825,34 @@ class AnatomyWindow(QMainWindow):
         self.details.setHtml(
             "<h2>Anatomia Viva 3D</h2>"
             "<p>Gire o modelo arrastando. Use a roda ou os botões +/− para controlar o zoom e clique em uma estrutura.</p>"
-            "<p>Use a lista à esquerda para pesquisar, selecionar ou ocultar partes.</p>"
+            "<p>Escolha o corpo e a referência no painel esquerdo. A busca e os filtros mostram as estruturas da referência aberta.</p>"
             f"<p><b>Atlas:</b> {escape(self.atlas.label)} — {len(self.actors)} estruturas.</p>"
             f"<p>{coverage}</p>"
             f"<p><b>Cobertura:</b> {escape(self.atlas.coverage_note)}</p>"
             "<hr><small>Atlas educacional. Não deve ser usado para diagnóstico ou planejamento clínico.</small>"
         )
 
-    def _replace_model(self, atlas: AtlasModel) -> None:
-        female = any(structure.is_body_surface for structure in atlas.structures)
-        self.anatomical_profile = "feminino" if female else "masculino"
+    def _sync_model_controls(self) -> None:
         self.profile_selector.blockSignals(True)
-        self.profile_selector.setCurrentIndex(1 if female else 0)
+        self.profile_selector.setCurrentIndex(self.profile_selector.findData(self.anatomical_profile))
         self.profile_selector.blockSignals(False)
-        self.exterior_action.setVisible(female)
-        self.all_systems_action.setText("Interior" if female else "Tudo")
-        self.show_all_button.setText(
-            "Exibir estruturas internas" if female else "Exibir todas as estruturas"
-        )
+        self.reference_selector.blockSignals(True)
+        self.reference_selector.clear()
+        for key, label in REFERENCES.get(self.anatomical_profile, ()):
+            self.reference_selector.addItem(label, key)
+        if self.reference == "legacy" or not self.reference_selector.count():
+            self.reference_selector.addItem(self.atlas.label, self.reference)
+        self.reference_selector.setCurrentIndex(self.reference_selector.findData(self.reference))
+        self.reference_selector.blockSignals(False)
+        mixed = self.has_skin and any(not item.is_body_surface for item in self.structures)
+        self.exterior_action.setVisible(mixed)
+        self.all_systems_action.setText("Interior" if mixed else "Tudo")
+        self.show_all_button.setText("Exibir estruturas internas" if mixed else "Exibir todas as estruturas")
+        systems = {item.system for item in self.structures if not item.is_body_surface}
+        for system, action in self.system_actions.items():
+            action.setVisible(system in systems)
+
+    def _replace_model(self, atlas: AtlasModel, reference: str = "primary") -> None:
         if self.plotter.iren is not None:
             self.plotter.disable_picking()
         self.plotter.clear()
@@ -831,6 +860,9 @@ class AnatomyWindow(QMainWindow):
         self.selection_actor = None
         self.selection_outline_actor = None
         self.atlas = atlas
+        self.reference = reference
+        self.anatomical_profile = atlas.anatomical_profile
+        self.has_skin = any(item.is_body_surface for item in atlas.structures)
         self.meshes = atlas.meshes
         self.scene_bounds = combined_bounds(self.meshes.values())
         self.structures = atlas.structures
@@ -848,8 +880,11 @@ class AnatomyWindow(QMainWindow):
         self.active_filter_bounds = None
         self.focus_context_ids = None
         self.opacity.setEnabled(False)
+        self._sync_model_controls()
         self._populate_scene()
         self._populate_tree()
+        if self.search.text():
+            self._filter_tree(self.search.text())
         self._show_all(defaults_only=True)
         self._show_welcome()
         profile = " • modo leve" if self.render_cell_limit is not None else ""
@@ -869,21 +904,19 @@ class AnatomyWindow(QMainWindow):
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            self._replace_model(self._legacy_atlas(load_meshes(), model_label()))
+            self._replace_model(self._legacy_atlas(load_meshes(), model_label()), "legacy")
         except (OSError, RuntimeError, ValueError) as error:
             QMessageBox.critical(self, "Erro ao carregar modelo", str(error))
         finally:
             QApplication.restoreOverrideCursor()
 
     def _use_demo_model(self) -> None:
-        self._replace_model(self._legacy_atlas(build_demo_meshes(), "Demonstração"))
+        self._replace_model(self._legacy_atlas(build_demo_meshes(), "Demonstração"), "legacy")
 
     def _update_anatomy_content(self) -> None:
         existing = installed_zanatomy_dir()
         if existing is not None:
-            if self.atlas.label.startswith(
-                ("Z-Anatomy", "HRA feminino", "Feminino Visible Human")
-            ):
+            if self.reference != "legacy":
                 QMessageBox.information(
                     self,
                     "Modelos completos instalados",
@@ -1062,10 +1095,10 @@ class AnatomyWindow(QMainWindow):
         for structure_id, actor in self.actors.items():
             structure = self.catalog[structure_id]
             visible = (
-                structure_is_visible_by_default(structure, self.anatomical_profile)
+                structure_is_visible_by_default(structure, self.anatomical_profile, exterior=self.has_skin)
                 if defaults_only
                 else anatomical_profile_allows(structure, self.anatomical_profile)
-                and not structure.is_body_surface
+                and (self.reference == "skin" or not structure.is_body_surface)
             )
             actor.visibility = visible
             self.structure_opacities[structure_id] = 1.0
@@ -1097,7 +1130,7 @@ class AnatomyWindow(QMainWindow):
             structure = self.catalog[structure_id]
             matches_system = (
                 (system is None or structure.system == system)
-                and not getattr(structure, "is_body_surface", False)
+                and (self.reference == "skin" or not structure.is_body_surface)
                 and anatomical_profile_allows(structure, anatomical_profile)
             )
             structure_bounds = tuple(
@@ -1132,44 +1165,74 @@ class AnatomyWindow(QMainWindow):
         profile = self.profile_selector.currentData()
         if not profile or profile == self.anatomical_profile:
             return
-        data_dir = installed_zanatomy_dir()
-        if data_dir is None:
-            QMessageBox.warning(
-                self,
-                "Modelos completos não instalados",
-                "Instale a biblioteca em Dados → Instalar/atualizar atlas moderno antes de trocar o modelo.",
-            )
-            self.profile_selector.blockSignals(True)
-            self.profile_selector.setCurrentIndex(0 if self.anatomical_profile == "masculino" else 1)
-            self.profile_selector.blockSignals(False)
-            return
-        previous = self.anatomical_profile
+        self._load_reference(profile, "primary")
+
+    def _change_reference(self, _index: int) -> None:
+        reference = self.reference_selector.currentData()
+        if reference and reference != self.reference:
+            self._load_reference(self.anatomical_profile, reference)
+
+    def _load_reference(self, profile: str, reference: str) -> None:
+        from .female_supplements import load_lower_limb_muscles, load_skeleton
+        from .male_surface import load_atlas as load_male_surface
+        from .female_vagus import load_atlas as load_female_vagus
+
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
-        self.statusBar().showMessage(
-            "Carregando o modelo feminino independente…"
-            if profile == "feminino"
-            else "Carregando o modelo masculino independente…"
-        )
-        QApplication.processEvents()
         try:
-            self.anatomical_profile = profile
-            if profile == "feminino":
-                atlas = load_hra_female(
-                    data_dir, max_cells_per_structure=self.render_cell_limit
-                )
+            if reference == "primary":
+                data_dir = installed_zanatomy_dir()
+                if data_dir is None:
+                    raise FileNotFoundError("Instale a biblioteca em Dados → Instalar/atualizar atlas moderno.")
+                loader = load_hra_female if profile == "feminino" else load_zanatomy
+                atlas = loader(data_dir, max_cells_per_structure=self.render_cell_limit)
             else:
-                atlas = load_zanatomy(
-                    data_dir, max_cells_per_structure=self.render_cell_limit
-                )
-            self._replace_model(atlas)
+                loader = {
+                    ("feminino", "skeleton"): load_skeleton,
+                    ("feminino", "muscles"): load_lower_limb_muscles,
+                    ("masculino", "skin"): load_male_surface,
+                    ("feminino", "vagus"): load_female_vagus,
+                }[(profile, reference)]
+                atlas = loader(max_cells_per_structure=self.render_cell_limit)
+            if atlas.anatomical_profile != profile:
+                raise ValueError("A referência carregada pertence a outro modelo.")
+            self._replace_model(atlas, reference)
         except (OSError, RuntimeError, ValueError) as error:
-            self.anatomical_profile = previous
-            self.profile_selector.blockSignals(True)
-            self.profile_selector.setCurrentIndex(0 if previous == "masculino" else 1)
-            self.profile_selector.blockSignals(False)
-            QMessageBox.critical(self, "Falha ao trocar o modelo anatômico", str(error))
+            self._sync_model_controls()
+            QMessageBox.warning(self, "Não foi possível abrir a referência", str(error))
         finally:
             QApplication.restoreOverrideCursor()
+
+    def _show_terminology(self) -> None:
+        data_dir = installed_zanatomy_dir()
+        if data_dir is None:
+            QMessageBox.information(self, "Terminologia anatômica", "Instale a biblioteca pelo menu Dados.")
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Terminologia Anatomica 2")
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel("Nomenclatura geral da TA2. Os termos incluem estruturas sem malha 3D."))
+        search = QLineEdit()
+        search.setPlaceholderText("Pesquisar em português, latim, inglês ou por identificador…")
+        layout.addWidget(search)
+        table = QTreeWidget()
+        table.setRootIsDecorated(False)
+        table.setHeaderLabels(["TA2", "Português", "Latim", "Inglês"])
+        layout.addWidget(table)
+        entries = []
+        for row in ta2_rows(data_dir / "TA2.csv"):
+            columns = [row.get(key) or "" for key in ("TA2ID", "Portugues", "Latin", "English")]
+            entries.append((QTreeWidgetItem(table, columns), " ".join(columns).casefold()))
+        for column in (0, 1, 2):
+            table.resizeColumnToContents(column)
+
+        def filter_terms(text: str) -> None:
+            query = text.strip().casefold()
+            for item, terms in entries:
+                item.setHidden(query not in terms)
+
+        search.textChanged.connect(filter_terms)
+        dialog.resize(1000, 600)
+        dialog.exec()
 
     def _view_frustum(self):
         """Build a bounds tester for the camera's current visible 3D volume."""

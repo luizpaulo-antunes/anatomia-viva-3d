@@ -100,13 +100,14 @@ def test_system_change_preserves_camera_and_filters_current_region() -> None:
     plotter = FakePlotter()
     status = FakeStatusBar()
     window = SimpleNamespace(
+        reference="primary",
         active_focus_bounds=(-0.2, 0.2, -0.2, 0.2, 1.3, 1.7),
         active_filter_bounds=(-0.15, 0.15, -0.15, 0.05, 1.35, 1.65),
         actors=actors,
         catalog={
-            "nervo_face": SimpleNamespace(system="Sistema nervoso"),
-            "nervo_perna": SimpleNamespace(system="Sistema nervoso"),
-            "osso_face": SimpleNamespace(system="Sistema esquelético"),
+            "nervo_face": SimpleNamespace(anatomical_profile="masculino", is_body_surface=False, system="Sistema nervoso"),
+            "nervo_perna": SimpleNamespace(anatomical_profile="masculino", is_body_surface=False, system="Sistema nervoso"),
+            "osso_face": SimpleNamespace(anatomical_profile="masculino", is_body_surface=False, system="Sistema esquelético"),
         },
         meshes={
             "nervo_face": pv.Box(bounds=(-0.1, 0.1, -0.1, 0.1, 1.4, 1.6)),

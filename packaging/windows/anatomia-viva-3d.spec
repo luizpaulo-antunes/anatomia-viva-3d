@@ -22,6 +22,7 @@ if (
     )
 
 datas = [
+    (str(source_root / "anatomia_app" / "data"), "anatomia_app/data"),
     (str(atlas_root), "data/zanatomy"),
     (str(project_root / "README.md"), "."),
     (str(project_root / "LICENSE"), "."),

@@ -554,7 +554,7 @@ GLTF_TO_APP = np.asarray(
 )
 
 
-def _read_ta2(path: Path) -> dict[str, dict[str, str]]:
+def ta2_rows(path: Path) -> list[dict[str, str]]:
     lines: list[str] = []
     for raw in path.read_text(encoding="utf-8-sig").splitlines():
         if not raw:
@@ -562,9 +562,13 @@ def _read_ta2(path: Path) -> dict[str, dict[str, str]]:
         if raw.startswith('"') and raw.endswith('"'):
             raw = raw[1:-1].replace('""', '"')
         lines.append(raw)
+    return [row for row in csv.DictReader(lines, delimiter=";") if row.get("TA2ID")]
+
+
+def _read_ta2(path: Path) -> dict[str, dict[str, str]]:
     return {
         row["English"].strip().casefold(): row
-        for row in csv.DictReader(lines, delimiter=";")
+        for row in ta2_rows(path)
         if row.get("English")
     }
 
@@ -588,24 +592,6 @@ def _source_license(base_name: str) -> str:
     if base_name == "Kidney":
         return "CC BY-NC 4.0 — lissiecowley"
     return "CC BY-SA 4.0 — Z-Anatomy (com atribuições indicadas em License.txt)"
-
-
-MALE_REPRODUCTIVE_NAMES = frozenset(
-    {
-        "Corpus cavernosum of penis",
-        "Corpus spongiosum of penis",
-        "Deep artery of penis",
-        "Deep dorsal vein of penis",
-        "Dorsal artery of penis",
-        "Ductus deferens",
-        "Epididymis",
-        "Glans penis",
-        "Prostate",
-        "Seminal gland",
-        "Superficial dorsal veins of penis",
-        "Testis",
-    }
-)
 
 
 def _structure(
@@ -670,7 +656,7 @@ def _structure(
         study.function,
         details,
         study.region,
-        "masculino" if base_name in MALE_REPRODUCTIVE_NAMES else "comum",
+        "masculino",
     )
 
 

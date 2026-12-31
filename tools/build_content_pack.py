@@ -33,6 +33,7 @@ def build(version: str, output_dir: Path, release_tag: str) -> tuple[Path, Path]
 
     output_dir.mkdir(parents=True, exist_ok=True)
     archive = output_dir / f"AnatomiaViva3D-Content-{version}.zip"
+    resources = project_root / "src" / "anatomia_app" / "data"
     metadata = {
         "schema_version": 2,
         "content_version": version,
@@ -40,6 +41,10 @@ def build(version: str, output_dir: Path, release_tag: str) -> tuple[Path, Path]
         "structure_count": STRUCTURE_COUNT,
         "female_structure_count": HRA_STRUCTURE_COUNT,
         "models": ("masculino", "feminino"),
+        "references": {
+            "masculino": {"Z-Anatomy": STRUCTURE_COUNT, "HRA skin-male": 1},
+            "feminino": {"HRA": HRA_STRUCTURE_COUNT, "BoneHub": 143, "Denver": 76, "REVA": 44},
+        },
     }
     with zipfile.ZipFile(
         archive,
@@ -50,6 +55,10 @@ def build(version: str, output_dir: Path, release_tag: str) -> tuple[Path, Path]
         bundle.writestr("content.json", json.dumps(metadata, ensure_ascii=False, indent=2) + "\n")
         for path in expected:
             bundle.write(path, f"zanatomy/{path.name}")
+        for path in sorted(resources.iterdir()):
+            if path.is_file():
+                bundle.write(path, f"anatomia_app/data/{path.name}")
+        bundle.write(project_root / "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.md")
 
     manifest = {
         **metadata,

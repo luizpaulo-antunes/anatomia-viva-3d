@@ -27,7 +27,7 @@ def test_full_female_model_is_pinned_as_an_independent_source() -> None:
 
     assert HRA_SOURCE_STRUCTURE_COUNT == 888
     assert HRA_EXCLUDED_GESTATIONAL_COUNT == 8
-    assert HRA_STRUCTURE_COUNT == 880
+    assert HRA_STRUCTURE_COUNT == 949
     assert source.size == 211_624_968
     assert source.sha256 == "472567a56896b9b7890508da6501fbf858e56aaa30745365f7a71ade782b529c"
     assert "humanatlas.io" in source.url
@@ -91,9 +91,9 @@ def test_female_overview_starts_with_the_body_surface_only() -> None:
     )
 
     assert anatomical_profile_allows(surface, "feminino")
-    assert structure_is_visible_by_default(surface, "feminino")
+    assert structure_is_visible_by_default(surface, "feminino", exterior=True)
     organ = Structure("utero", "Útero", "Uterus", "Órgãos e vísceras", "", "", anatomical_profile="feminino")
-    assert not structure_is_visible_by_default(organ, "feminino")
+    assert not structure_is_visible_by_default(organ, "feminino", exterior=True)
 
 
 def test_lightweight_skin_keeps_a_whole_body_budget_and_rejects_old_cache(tmp_path) -> None:
@@ -103,3 +103,21 @@ def test_lightweight_skin_keeps_a_whole_body_budget_and_rejects_old_cache(tmp_pa
     assert _hra_cell_limit("VH_F_skin", None) is None
     assert _hra_cell_limit("VH_F_skin", 150_000) == 150_000
     assert lod_cache_path(tmp_path, 2000).name != "lod-v1-hra-female-v1.5-2000.npz"
+
+
+def test_native_female_additions_keep_oral_laterality_and_disc_levels_aligned():
+    from anatomia_app.hra_female_supplement import load_parts
+
+    parts = list(load_parts(None, {}))
+    assert len(parts) == 69
+    assert all(item.anatomical_profile == "feminino" and mesh.n_cells > 0 for item, mesh, _ in parts)
+    by_id = {item.id.removeprefix("hra_f_v110_"): mesh for item, mesh, _ in parts}
+    discs = [key for key in by_id if key.startswith("intervertebral_disk_of_")]
+    assert len(discs) == 24
+    for disc in discs:
+        centre = by_id["nucleus_pulposus_of_" + disc].center
+        bounds = np.asarray(by_id[disc].bounds).reshape((3, 2))
+        assert np.all(centre >= bounds[:, 0]) and np.all(centre <= bounds[:, 1])
+    assert by_id["intervertebral_disk_of_axis"].center[2] > by_id["intervertebral_disk_of_fifth_lumbar_vertebra"].center[2]
+    assert by_id["parotid_gland_L"].center[0] > 0 > by_id["parotid_gland_R"].center[0]
+    assert 0.65 < by_id["set_of_lower_jaw_teeth"].center[2] < by_id["set_of_upper_jaw_teeth"].center[2] < 0.75
