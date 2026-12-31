@@ -6,11 +6,16 @@ import json
 import zipfile
 from pathlib import Path
 
+import numpy as np
+
+from anatomia_app.female_ct import SOURCE as CT_SOURCE
+from anatomia_app.female_hand import SOURCE as HAND_SOURCE
 from anatomia_app.hra_female import HRA_STRUCTURE_COUNT
 from anatomia_app.zanatomy import SOURCE_FILES, STRUCTURE_COUNT, verify_files
 
 
 REPOSITORY = "luizpaulo-antunes/anatomia-viva-3d"
+NLM_SOURCE = "https://www.nlm.nih.gov/research/visible/visible_human.html"
 
 
 def sha256(path: Path) -> str:
@@ -19,6 +24,41 @@ def sha256(path: Path) -> str:
         while block := source.read(1024 * 1024):
             digest.update(block)
     return digest.hexdigest()
+
+
+def coverage_metadata(resources: Path) -> dict:
+    index = json.loads((resources / "reference_index.json").read_text(encoding="utf-8"))
+    names = {
+        "masculino": {"primary": "Z-Anatomy", "skin": "HRA skin-male"},
+        "feminino": {"primary": "HRA", "skeleton": "BoneHub", "muscles": "Denver",
+                     "vagus": "REVA", "ct": "TotalSegmentator s1380", "hand": "VU hand"},
+    }
+    references = {
+        profile: {names[profile][key]: len(items) for key, items in entries.items()}
+        for profile, entries in index.items()
+    }
+    volumes = {}
+    for name, filename, source in (
+        ("Visible Human Female", "nlm_visible_female_ct.npz", NLM_SOURCE),
+        ("Visible Human Female head", "nlm_visible_female_head.npz", NLM_SOURCE),
+        ("TotalSegmentator s1380", "female_ct_sections.npz", CT_SOURCE),
+    ):
+        with np.load(resources / filename, allow_pickle=False) as volume:
+            volumes[name] = {
+                "source": source, "profile": "feminino", "file": filename,
+                "axial_slices": volume["hu"].shape[2],
+                "spacing_mm": (volume["spacing_m"] * 1000).tolist(),
+            }
+    return {
+        "references": references,
+        "selectable_entries_by_profile": {
+            profile: sum(counts.values()) for profile, counts in references.items()
+        },
+        "counting_note": "Itens selecionáveis por referência. Uma estrutura pode aparecer em várias "
+                         "referências. Planos tomográficos são contabilizados separadamente.",
+        "volumes": volumes,
+        "reference_sources": {"TotalSegmentator s1380": CT_SOURCE, "VU hand": HAND_SOURCE},
+    }
 
 
 def build(version: str, output_dir: Path, release_tag: str) -> tuple[Path, Path]:
@@ -41,10 +81,7 @@ def build(version: str, output_dir: Path, release_tag: str) -> tuple[Path, Path]
         "structure_count": STRUCTURE_COUNT,
         "female_structure_count": HRA_STRUCTURE_COUNT,
         "models": ("masculino", "feminino"),
-        "references": {
-            "masculino": {"Z-Anatomy": STRUCTURE_COUNT, "HRA skin-male": 1},
-            "feminino": {"HRA": HRA_STRUCTURE_COUNT, "BoneHub": 143, "Denver": 76, "REVA": 44},
-        },
+        **coverage_metadata(resources),
     }
     with zipfile.ZipFile(
         archive,

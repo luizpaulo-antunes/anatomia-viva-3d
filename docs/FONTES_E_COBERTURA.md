@@ -26,7 +26,7 @@ A TA2 é o padrão internacional da IFAA/FIPAT para anatomia humana adulta. Foi 
 
 ### NIH/HuBMAP Human Reference Atlas
 
-O objeto integral `united-female` v1.5 constitui um segundo atlas, independente do masculino. O aplicativo exibe 880 das 888 malhas. As oito peças da referência gestacional separada estão fora da posição anatômica neste corpo e são omitidas. As demais permanecem no espaço de coordenadas do Visible Human Female e abrangem os sistemas tegumentar, nervoso, muscular, reprodutor, digestório, urinário, circulatório, respiratório, linfático e esquelético. O SHA-256 do GLB é fixado e fonte, revisão, sexo, licença CC BY 4.0 e identificador ontológico aparecem em cada item.
+O objeto integral `united-female` v1.5 constitui um segundo atlas, independente do masculino. O aplicativo exibe 880 das 888 malhas da v1.5 e mais 69 de anatomia oral e discos intervertebrais da v1.10, totalizando 949 na cena HRA. As oito peças da referência gestacional separada estão fora da posição anatômica neste corpo e são omitidas. As demais permanecem no espaço de coordenadas do Visible Human Female e abrangem os sistemas tegumentar, nervoso, muscular, reprodutor, digestório, urinário, circulatório, respiratório, linfático e esquelético. O SHA-256 do GLB é fixado e fonte, revisão, sexo, licença CC BY 4.0 e identificador ontológico aparecem em cada item.
 
 Ao alternar o seletor, o aplicativo remove da cena todas as malhas, pesquisas e índices do sexo anterior antes de carregar o novo atlas. Não há registro espacial, sobreposição ou compartilhamento de estruturas entre os modelos. A cobertura do HRA é desigual — detalhada em encéfalo, vísceras e vasos, mas menor em músculos e ossos individualizados — e essa lacuna é mantida visível em vez de ser preenchida com anatomia masculina.
 
@@ -74,3 +74,13 @@ A pele masculina provém do [HRA skin-male](https://doi.org/10.48539/HBM953.DCMN
 A referência masculina Z-Anatomy inclui 580 malhas classificadas no sistema nervoso. A feminina HRA inclui 362: há estruturas do encéfalo, medula, olhos e nervos ópticos. A contagem inclui regiões e componentes dos órgãos dos sentidos. Na referência independente [REVA / SPARC 543](https://doi.org/10.26275/40qf-1rhi), 44 trajetos cervicais, torácicos e de ramos associados foram digitalizados em uma dissecção feminina. A espessura dos tubos é uma escolha gráfica. Os nervos periféricos dos membros ainda têm cobertura incompleta. Segundo os [metadados do encéfalo feminino HRA](https://github.com/hubmapconsortium/hra-kg/blob/main/digital-objects/ref-organ/brain-female/v1.4/raw/metadata.yaml), a própria fonte ajustou regiões do Allen Brain Atlas ao corpo de referência.
 
 Na série feminina do BoneHub, a tomografia apresenta truncamento no cotovelo direito. Úmero, rádio e ulna direitos têm cobertura parcial nessa região. O aplicativo indica essa limitação nas estruturas afetadas. [Limitações da aquisição BoneHub](https://huggingface.co/datasets/BoneHub/visible-human-3d-models#known-limitations).
+
+### Tomografias femininas
+
+Em **Feminino → Abrir tomografia em cortes e 3D**, a série da NLM permite percorrer a cabeça, tronco, membros superiores e inferiores até os pés. São 434 cortes axiais distribuídos em 1,73 m, com reconstruções coronal, sagital e volumétrica. O volume **Cabeça e face a 1 mm** usa 225 cortes consecutivos da mesma aquisição e possibilita estudar o contorno facial e o crânio em maior detalhe. Cada janela realça diferentes faixas de atenuação. Os cortes representam o material dentro do campo adquirido e têm resolução reduzida para uso offline. [Visible Human Project](https://www.nlm.nih.gov/research/visible/visible_human.html).
+
+A segunda aquisição, **Cabeça, tronco e pelve · TC segmentada**, tem 113 superfícies identificadas em seis sistemas. Cada superfície está registrada nos cortes da própria paciente. Selecione uma peça nessa cena e abra a tomografia para ver o corte que passa pelo centro da sua malha. A região dos fêmures termina na coxa proximal. [TotalSegmentator v2.0.1](https://doi.org/10.5281/zenodo.10047292).
+
+### Mão e antebraço direitos
+
+A dissecção feminina de Mirakhorlo e colaboradores fornece 46 porções musculotendíneas, cinco conjuntos de pontos do aparelho extensor e 17 grupos de eixos articulares. Os traçados representam as medições no espaço original. Raios gráficos e marcadores facilitam a leitura dos pontos e eixos. [Dados e estudo da mão](https://doi.org/10.6084/m9.figshare.4434791.v1).

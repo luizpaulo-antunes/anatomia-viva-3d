@@ -1,0 +1,4 @@
+# The QtWidgets binaries in 6.12.1 target macOS 26; 6.10.3 supports macOS 15
+# on both Intel and Apple Silicon.
+PySide6==6.10.3
+pyinstaller>=6.11,<7

@@ -10,6 +10,17 @@ Atlas anatômico 3D local e interativo para estudo. Permite explorar estruturas,
 > [!IMPORTANT]
 > Este é um recurso educacional. Não deve ser usado para diagnóstico, planejamento clínico ou como única fonte de informação médica.
 
+## Download para macOS
+
+A versão **0.6.0** inclui o aplicativo e os dados para uso offline em MacBooks com **macOS 15 ou posterior**. No menu Apple → **Sobre Este Mac**, confira o chip ou processador.
+
+| MacBook | Imagem de disco |
+| --- | --- |
+| Chip Apple (série M) | [Baixar para Apple Silicon (arm64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.0/AnatomiaViva3D-macOS-arm64-0.6.0.dmg) |
+| Processador Intel | [Baixar para Intel (x86_64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.0/AnatomiaViva3D-macOS-x86_64-0.6.0.dmg) |
+
+Abra o DMG, arraste **Anatomia Viva 3D** para **Aplicativos** e abra a cópia instalada. Os pacotes têm assinatura local ad hoc.
+
 ## Download para Windows
 
 [**Baixar o instalador do Anatomia Viva 3D (.zip)**](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/latest/download/AnatomiaViva3D-Windows.zip)
@@ -28,27 +39,47 @@ Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a bibliot
 - isolamento, ocultação, opacidade e filtros por sistema;
 - nomes em português associados à Terminologia Anatomica 2 quando disponíveis;
 - descrições, funções, classificações, regiões e lateralidade sempre exibidas em português;
-- fonte, revisão, licença e identificador TA2 exibidos por estrutura;
+- fonte e licença da referência, com identificador TA2 ou rótulo de origem quando disponível;
 - relatório de cobertura e verificação SHA-256 de todos os arquivos baixados;
 - funcionamento offline depois da instalação;
 - modelo BodyParts3D anterior preservado somente como fallback de compatibilidade.
 
 ## Cobertura anatômica
 
-No painel esquerdo, escolha **Modelo anatômico** e depois **Referência 3D**. A busca e os filtros atuam apenas na referência aberta. Ao mudar de referência, o aplicativo substitui a cena, a árvore de estruturas e a seleção. Cada conjunto mantém a pose e as proporções de sua fonte.
+No painel esquerdo, escolha **Modelo anatômico** e depois **Referência 3D**. A busca consulta todas as referências do corpo escolhido. Clique duas vezes em um item de **Resultados em outras referências** ou pressione Enter para abrir o modelo e selecionar a peça. Os filtros atuam na cena aberta. Cada referência mantém a pose e as proporções de sua fonte.
 
-| Corpo | Referência disponível offline | Malhas selecionáveis |
+| Corpo | Referência disponível offline | Itens selecionáveis |
 | --- | --- | ---: |
 | Masculino | Anatomia interna · Z-Anatomy, em sete sistemas | 2.827 |
 | Masculino | Superfície · HRA Visible Human Male | 1 |
 | Feminino | Corpo e órgãos · HRA (v1.5 com complemento v1.10) | 949 |
+| Feminino | Tomografia segmentada da cabeça às coxas proximais · TotalSegmentator s1380 | 113 |
+| Feminino | Antebraço, punho e mão direitos · Vrije Universiteit Amsterdam | 68 |
 | Feminino | Esqueleto de corpo inteiro · BoneHub | 143 |
 | Feminino | Musculatura da pelve e dos membros inferiores · University of Denver | 76 |
 | Feminino | Nervos periféricos · REVA (trajetos digitalizados) | 44 |
 
+As seis referências femininas somam **1.393 itens selecionáveis**. Os 949 do HRA correspondem ao modelo principal. Uma mesma estrutura pode aparecer em diferentes aquisições, e um item pode representar um órgão, um grupo de ossos, um trajeto nervoso ou os marcos de uma articulação. A contagem masculina de 2.827 refere-se à anatomia interna do Z-Anatomy.
+
+Na referência **TotalSegmentator**, você pode selecionar as 113 superfícies extraídas da mesma aquisição feminina, entre elas as costelas, as vértebras, os lobos pulmonares, o coração, as veias cavas, os rins, os glúteos e a medula espinal. Os fêmures terminam nas coxas proximais. Na referência **Antebraço e mão direita**, os 68 itens são 46 grupos de pontos musculares, cinco expansões extensoras e 17 articulações com 24 eixos de rotação medidos em dissecção. As esferas indicam os pontos medidos e as linhas representam as ligações entre eles. [TotalSegmentator](https://doi.org/10.5281/zenodo.10047292) · [Dados da mão e do antebraço](https://doi.org/10.6084/m9.figshare.4434791.v1).
+
+Em **Feminino → Abrir tomografia em cortes e 3D**, escolha a aquisição, o plano axial, coronal ou sagital e a janela para osso, pulmão ou tecidos moles. A opção **Volume 3D** permite girar a tomografia. Os três volumes vêm de duas aquisições femininas.
+
+| Aquisição | Região | Resolução do volume distribuído |
+| --- | --- | --- |
+| Visible Human Female (NLM) | Corpo inteiro | 434 cortes axiais espaçados de 4 mm |
+| Visible Human Female (NLM), mesma doadora | Cabeça e face | 225 cortes axiais consecutivos, voxels de 1 × 1 × 1 mm |
+| TotalSegmentator s1380 | Da cabeça às coxas proximais | 271 cortes axiais de 3 mm, no espaço das 113 superfícies segmentadas |
+
+Para examinar o relevo facial ou os ossos do nariz e das órbitas, abra o volume de **cabeça e face** e alterne entre as janelas de tecidos moles e osso. As imagens permitem estudar tecidos em continuidade, inclusive nas regiões que ainda aguardam segmentação individual. Crédito dos dados Visible Human Female: *Courtesy of the U.S. National Library of Medicine*. [Visible Human Project](https://www.nlm.nih.gov/research/visible/visible_human.html).
+
 O esqueleto feminino inclui crânio, mandíbula, costelas, mãos e pés. Cada malha pode reunir mais de um osso. A aquisição original é parcial no cotovelo direito; as três peças afetadas estão identificadas. No corpo feminino HRA, **Interior** expõe as estruturas sob a pele e **Superfície** restaura a vista externa. O complemento da revisão v1.10 acrescenta 48 malhas de discos intervertebrais e seus núcleos e 21 de anatomia oral. As oito peças gestacionais separadas do corpo no GLB original ficam fora da cena.
 
-Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervos periféricos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. A árvore periférica completa dos membros, incluindo os nervos ciático, mediano e radial, ainda não está modelada no corpo feminino. A referência muscular feminina de Denver cobre a pelve e os membros inferiores. As contagens da tabela são por referência: algumas peças anatômicas aparecem em mais de uma delas.
+Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervos periféricos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. A árvore periférica completa dos membros, incluindo os nervos ciático, mediano e radial, ainda não está modelada no corpo feminino. A referência muscular feminina de Denver cobre a pelve e os membros inferiores.
+
+| Crânio na TC feminina de 1 mm | Estruturas segmentadas na paciente s1380 |
+| --- | --- |
+| ![Reconstrução volumétrica frontal do crânio no aplicativo](docs/imagens/cranio-feminino-tc.png) | ![Ossos, músculos, vasos e órgãos da paciente s1380](docs/imagens/estruturas-femininas-tc.jpg) |
 
 **Dados → Consultar terminologia anatômica (TA2)** abre os 7.297 registros da tabela de nomenclatura distribuída com o aplicativo. A consulta aceita nome em português, latim, inglês ou identificador, inclusive para termos sem representação 3D.
 
@@ -134,11 +165,16 @@ src/anatomia_app/
 ├── atlas.py             # contrato de um atlas versionado
 ├── zanatomy.py          # download, hashes, TA2, GLB/Draco e cobertura
 ├── hra_female.py        # carregador do modelo feminino HRA independente
+├── female_ct.py         # superfícies da tomografia feminina TotalSegmentator
+├── female_hand.py       # pontos e eixos medidos no antebraço e mão direitos
+├── ct_viewer.py         # cortes ortogonais e renderização de volume
+├── references.py        # referências por corpo e índice de busca
 ├── main_window.py       # interface, seleção e renderização composta
 ├── catalog.py           # catálogo didático e fallback legado
 ├── bodyparts3d.py       # importador legado, não usado como padrão
 └── geometry.py          # modo demonstrativo sem downloads
 
+packaging/macos/         # aplicativo nativo e DMG para Apple Silicon e Intel
 packaging/windows/       # PyInstaller, Inno Setup e build do ZIP
 tools/                   # pacote de conteúdo e utilitários
 tests/                   # testes automatizados

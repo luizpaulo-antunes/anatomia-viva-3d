@@ -31,16 +31,13 @@ from PySide6.QtWidgets import (
 from vtkmodules.vtkCommonDataModel import vtkPlanes
 from vtkmodules.vtkFiltersGeneral import vtkExtractSelectedFrustum
 
+from .references import REFERENCES, load_reference, reference_index, search_key
+from .ct_viewer import CTViewer
 from .atlas import AtlasModel
 from .catalog import STRUCTURES, Structure
 from .bodyparts3d import current_attribution, is_installed, load_meshes, model_label
 from .geometry import BONE_COLOR, MUSCLE_COLOR, build_demo_meshes
-from .hra_female import (
-    HRA_STRUCTURE_COUNT,
-    load_atlas as load_hra_female,
-)
 from .zanatomy import (
-    ATLAS_VERSION,
     TOTAL_DOWNLOAD_SIZE,
     USER_DATA_DIR,
     build_lod_cache,
@@ -87,17 +84,6 @@ def anatomical_profile_allows(structure: Structure, profile: str) -> bool:
 
 def structure_is_visible_by_default(structure: Structure, profile: str, *, exterior: bool) -> bool:
     return anatomical_profile_allows(structure, profile) and (not exterior or structure.is_body_surface)
-
-
-REFERENCES = {
-    "masculino": (("primary", "Anatomia interna · Z-Anatomy"), ("skin", "Superfície · HRA")),
-    "feminino": (
-        ("primary", "Corpo e órgãos · HRA"),
-        ("skeleton", "Esqueleto de corpo inteiro · BoneHub"),
-        ("muscles", "Musculatura da pelve e pernas"),
-        ("vagus", "Nervos periféricos · REVA"),
-    ),
-}
 
 
 class StructureActor:
@@ -440,6 +426,9 @@ class AnatomyWindow(QMainWindow):
         self.reference_selector = QComboBox()
         self.reference_selector.currentIndexChanged.connect(self._change_reference)
         layout.addWidget(self.reference_selector)
+        self.ct_button = QPushButton("Abrir tomografia em cortes e 3D")
+        self.ct_button.clicked.connect(self._open_ct_viewer)
+        layout.addWidget(self.ct_button)
         title = QLabel("Estruturas anatômicas")
         title.setObjectName("panelTitle")
         layout.addWidget(title)
@@ -456,6 +445,12 @@ class AnatomyWindow(QMainWindow):
         self.tree.itemSelectionChanged.connect(self._on_tree_selection)
         self.tree.itemChanged.connect(self._on_item_changed)
         layout.addWidget(self.tree, 1)
+        self.other_matches = QTreeWidget()
+        self.other_matches.setHeaderLabel("Resultados em outras referências")
+        self.other_matches.itemActivated.connect(self._open_search_result)
+        self.other_matches.setToolTip("Clique duas vezes ou pressione Enter para abrir a estrutura.")
+        self.other_matches.hide()
+        layout.addWidget(self.other_matches, 1)
 
         hint = QLabel("☑ exibe/oculta  •  clique seleciona")
         hint.setObjectName("hint")
@@ -662,7 +657,7 @@ class AnatomyWindow(QMainWindow):
         self.tree.expandToDepth(0)
 
     def _filter_tree(self, text: str) -> None:
-        query = text.strip().casefold()
+        query = search_key(text.strip())
 
         def filter_item(item: QTreeWidgetItem) -> bool:
             structure_id = item.data(0, Qt.ItemDataRole.UserRole)
@@ -670,7 +665,7 @@ class AnatomyWindow(QMainWindow):
                 structure = self.catalog[structure_id]
                 visible = anatomical_profile_allows(
                     structure, self.anatomical_profile
-                ) and (not query or query in structure.search_text)
+                ) and (not query or query in search_key(structure.search_text))
             else:
                 child_visibility = [
                     filter_item(item.child(index)) for index in range(item.childCount())
@@ -687,6 +682,36 @@ class AnatomyWindow(QMainWindow):
         else:
             self.tree.collapseAll()
             self.tree.expandToDepth(0)
+
+        self.other_matches.clear()
+        if len(query) >= 2 and self.anatomical_profile in REFERENCES:
+            catalog = reference_index()[self.anatomical_profile]
+            for key, label in REFERENCES[self.anatomical_profile]:
+                if key == self.reference:
+                    continue
+                matches = [(identifier, name) for identifier, name, searchable in catalog[key] if query in searchable]
+                if matches:
+                    group = QTreeWidgetItem(self.other_matches, [label])
+                    for identifier, name in matches:
+                        item = QTreeWidgetItem(group, [name])
+                        item.setData(0, Qt.ItemDataRole.UserRole, (key, identifier))
+            self.other_matches.expandAll()
+        self.other_matches.setVisible(self.other_matches.topLevelItemCount() > 0)
+
+    def _open_search_result(self, item, _column=0):
+        target = item.data(0, Qt.ItemDataRole.UserRole)
+        if target:
+            key, identifier = target
+            self._load_reference(self.anatomical_profile, key)
+            if self.reference == key and identifier in self.items:
+                self.tree.setCurrentItem(self.items[identifier])
+
+    def _open_ct_viewer(self):
+        regional = self.reference == "ct"
+        selected = self.meshes.get(self.selected_id) if regional else None
+        viewer = CTViewer(self, regional=regional, point_m=selected.center if selected is not None else None)
+        viewer.exec()
+        viewer.deleteLater()
 
     def _on_tree_selection(self) -> None:
         selected = self.tree.selectedItems()
@@ -822,11 +847,18 @@ class AnatomyWindow(QMainWindow):
             system = self.catalog[identifier].system
             counts[system] = counts.get(system, 0) + 1
         coverage = " • ".join(f"{escape(name)}: {count}" for name, count in counts.items())
+        library = ""
+        if self.reference != "legacy" and self.anatomical_profile in REFERENCES:
+            counts_by_reference = reference_index()[self.anatomical_profile]
+            total = sum(map(len, counts_by_reference.values()))
+            readable_total = f"{total:,}".replace(",", ".")
+            library = (f"<p>Biblioteca do corpo {self.anatomical_profile}: {readable_total} itens em "
+                       f"{len(counts_by_reference)} referências. Algumas estruturas aparecem em mais de uma referência.</p>")
         self.details.setHtml(
             "<h2>Anatomia Viva 3D</h2>"
             "<p>Gire o modelo arrastando. Use a roda ou os botões +/− para controlar o zoom e clique em uma estrutura.</p>"
-            "<p>Escolha o corpo e a referência no painel esquerdo. A busca e os filtros mostram as estruturas da referência aberta.</p>"
-            f"<p><b>Atlas:</b> {escape(self.atlas.label)} — {len(self.actors)} estruturas.</p>"
+            "<p>Escolha o corpo e a referência no painel esquerdo. Os filtros atuam na referência aberta. A busca também encontra peças nas outras referências do mesmo corpo.</p>"
+            f"{library}<p><b>Referência aberta:</b> {escape(self.atlas.label)} — {len(self.actors)} itens.</p>"
             f"<p>{coverage}</p>"
             f"<p><b>Cobertura:</b> {escape(self.atlas.coverage_note)}</p>"
             "<hr><small>Atlas educacional. Não deve ser usado para diagnóstico ou planejamento clínico.</small>"
@@ -845,6 +877,7 @@ class AnatomyWindow(QMainWindow):
         self.reference_selector.setCurrentIndex(self.reference_selector.findData(self.reference))
         self.reference_selector.blockSignals(False)
         mixed = self.has_skin and any(not item.is_body_surface for item in self.structures)
+        self.ct_button.setVisible(self.anatomical_profile == "feminino")
         self.exterior_action.setVisible(mixed)
         self.all_systems_action.setText("Interior" if mixed else "Tudo")
         self.show_all_button.setText("Exibir estruturas internas" if mixed else "Exibir todas as estruturas")
@@ -919,10 +952,9 @@ class AnatomyWindow(QMainWindow):
             if self.reference != "legacy":
                 QMessageBox.information(
                     self,
-                    "Modelos completos instalados",
-                    f"O modelo masculino Z-Anatomy {ATLAS_VERSION} e o modelo feminino "
-                    f"com {HRA_STRUCTURE_COUNT} estruturas estão instalados e íntegros. "
-                    "Use o seletor Modelo anatômico para alternar entre eles.",
+                    "Biblioteca instalada",
+                    "Os atlas principais Z-Anatomy e HRA estão instalados e íntegros. "
+                    "Escolha o corpo e a referência no painel esquerdo para explorar a biblioteca.",
                 )
                 return
             QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
@@ -943,9 +975,8 @@ class AnatomyWindow(QMainWindow):
         answer = QMessageBox.question(
             self,
             "Instalar atlas moderno",
-            f"A biblioteca contém dois modelos independentes: masculino Z-Anatomy "
-            f"com 2.827 estruturas e feminino com {HRA_STRUCTURE_COUNT}. O download "
-            f"ocupa aproximadamente {size_mb:.0f} MB. Deseja instalar agora?",
+            "Este download instala os atlas principais Z-Anatomy (masculino) e HRA (feminino). "
+            f"Tamanho aproximado: {size_mb:.0f} MB. Deseja instalar agora?",
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
@@ -1008,9 +1039,8 @@ class AnatomyWindow(QMainWindow):
         QMessageBox.information(
             self,
             "Biblioteca atualizada",
-            f"Os modelos independentes foram instalados: masculino com 2.827 estruturas "
-            f"e feminino com {HRA_STRUCTURE_COUNT}. A cobertura e as licenças podem ser "
-            "consultadas no menu Dados.",
+            "Os atlas principais Z-Anatomy e HRA foram instalados. "
+            "Explore as referências de cada corpo no painel esquerdo.",
         )
 
     def _show_model_credits(self) -> None:
@@ -1173,28 +1203,10 @@ class AnatomyWindow(QMainWindow):
             self._load_reference(self.anatomical_profile, reference)
 
     def _load_reference(self, profile: str, reference: str) -> None:
-        from .female_supplements import load_lower_limb_muscles, load_skeleton
-        from .male_surface import load_atlas as load_male_surface
-        from .female_vagus import load_atlas as load_female_vagus
-
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
-            if reference == "primary":
-                data_dir = installed_zanatomy_dir()
-                if data_dir is None:
-                    raise FileNotFoundError("Instale a biblioteca em Dados → Instalar/atualizar atlas moderno.")
-                loader = load_hra_female if profile == "feminino" else load_zanatomy
-                atlas = loader(data_dir, max_cells_per_structure=self.render_cell_limit)
-            else:
-                loader = {
-                    ("feminino", "skeleton"): load_skeleton,
-                    ("feminino", "muscles"): load_lower_limb_muscles,
-                    ("masculino", "skin"): load_male_surface,
-                    ("feminino", "vagus"): load_female_vagus,
-                }[(profile, reference)]
-                atlas = loader(max_cells_per_structure=self.render_cell_limit)
-            if atlas.anatomical_profile != profile:
-                raise ValueError("A referência carregada pertence a outro modelo.")
+            data_dir = installed_zanatomy_dir() if reference == "primary" else None
+            atlas = load_reference(profile, reference, data_dir, self.render_cell_limit)
             self._replace_model(atlas, reference)
         except (OSError, RuntimeError, ValueError) as error:
             self._sync_model_controls()

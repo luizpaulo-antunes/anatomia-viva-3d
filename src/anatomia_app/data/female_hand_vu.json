@@ -1,0 +1,3297 @@
+{
+ "groups": {
+  "ECRL": {
+   "source_name": "Extensor carpi radialis longus",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC2",
+     "xyz": [
+      50.5,
+      -36.8,
+      2.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      43.9,
+      7.4,
+      6.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Humerus",
+     "xyz": [
+      31.3,
+      213.5,
+      12.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Humerus",
+     "xyz": [
+      19.4,
+      242.7,
+      13.6
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ECRB": {
+   "source_name": "Extensor carpi radialis brevis",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC3",
+     "xyz": [
+      35.1,
+      -39.2,
+      6.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      39.9,
+      8.1,
+      8.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Radius",
+     "xyz": [
+      31.1,
+      134.2,
+      14.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Humerus",
+     "xyz": [
+      30.6,
+      207.2,
+      17.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ECU": {
+   "source_name": "Extensor carpi ulnaris",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC5",
+     "xyz": [
+      0.1,
+      -38.4,
+      -7.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      7.8,
+      1.4,
+      -0.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Ulna",
+     "xyz": [
+      4.8,
+      92.9,
+      12.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Humerus",
+     "xyz": [
+      17.6,
+      203.4,
+      21.7
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "PL": {
+   "source_name": "Palmaris longus",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC3",
+     "xyz": [
+      36.3,
+      -82.3,
+      -10.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "I",
+     "segment": "MC3",
+     "xyz": [
+      6.2,
+      -73.7,
+      -16.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "I",
+     "segment": "MC3",
+     "xyz": [
+      49.9,
+      -25.6,
+      -23.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "I",
+     "segment": "MC3",
+     "xyz": [
+      51.2,
+      -31.7,
+      -22.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      31.7,
+      -22.5,
+      -24.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      27.5,
+      0.5,
+      -26.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Ulna",
+     "xyz": [
+      33.2,
+      225.9,
+      -1.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Humerus",
+     "xyz": [
+      -5.6,
+      201.7,
+      -20.1
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FCU": {
+   "source_name": "Flexor carpi ulnaris",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC3",
+     "xyz": [
+      17.5,
+      -10.1,
+      -23.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "I",
+     "segment": "MC5",
+     "xyz": [
+      9.1,
+      -24.6,
+      -24.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      8.0,
+      12.7,
+      -20.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Ulna",
+     "xyz": [
+      2.7,
+      92.6,
+      6.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Ulna",
+     "xyz": [
+      0.4,
+      212.3,
+      9.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      -14.7,
+      220.0,
+      -15.4
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FCR": {
+   "source_name": "Flexor carpi radialis",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC2",
+     "xyz": [
+      45.9,
+      -47.5,
+      -5.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      44.1,
+      -12.2,
+      -28.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      -5.3,
+      224.3,
+      -25.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "Sup": {
+   "source_name": "Supinator",
+   "sites": [
+    {
+     "role": "Id",
+     "segment": "Radius",
+     "xyz": [
+      28.7,
+      123.4,
+      17.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ip",
+     "segment": "Radius",
+     "xyz": [
+      17.1,
+      175.2,
+      -4.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      25.4,
+      220.1,
+      18.8
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "PrQ": {
+   "source_name": "Pronator Quadratus",
+   "sites": [
+    {
+     "role": "Id",
+     "segment": "Radius",
+     "xyz": [
+      45.7,
+      13.9,
+      -9.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ip",
+     "segment": "Radius",
+     "xyz": [
+      40.5,
+      49.9,
+      0.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Ulna",
+     "xyz": [
+      6.1,
+      15.5,
+      -10.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Ulna",
+     "xyz": [
+      4.9,
+      53.9,
+      -7.4
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "PrT": {
+   "source_name": "Pronator Teres",
+   "sites": [
+    {
+     "role": "Id",
+     "segment": "Radius",
+     "xyz": [
+      39.2,
+      88.8,
+      10.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ip",
+     "segment": "Radius",
+     "xyz": [
+      31.5,
+      128.3,
+      13.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      -7.5,
+      224.5,
+      -25.0
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "Extwrap1": {
+   "source_name": "Extensor wrap 1",
+   "sites": [
+    {
+     "role": "T1",
+     "segment": "DP1",
+     "xyz": [
+      106.8,
+      -94.6,
+      -7.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "T2",
+     "segment": "PP1",
+     "xyz": [
+      90.3,
+      -76.7,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "T3",
+     "segment": "PP1",
+     "xyz": [
+      81.7,
+      -66.0,
+      -16.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "T4",
+     "segment": "PP1",
+     "xyz": [
+      71.0,
+      -68.5,
+      1.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "T5",
+     "segment": "MC1",
+     "xyz": [
+      77.4,
+      -53.0,
+      -6.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "T6",
+     "segment": "MC1",
+     "xyz": [
+      73.2,
+      -53.4,
+      -0.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "T7",
+     "segment": "MC1",
+     "xyz": [
+      65.9,
+      -29.3,
+      -13.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "T8",
+     "segment": "MC1",
+     "xyz": [
+      59.0,
+      -31.3,
+      -4.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "T9",
+     "segment": "Radius",
+     "xyz": [
+      52.2,
+      5.5,
+      -4.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "T10",
+     "segment": "Radius",
+     "xyz": [
+      36.6,
+      -3.4,
+      5.3
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "EPL": {
+   "source_name": "Extensor pollicis longus",
+   "sites": [
+    {
+     "role": "Via",
+     "segment": "Ulna",
+     "xyz": [
+      16.9,
+      46.6,
+      8.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      1.7,
+      127.1,
+      18.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "EPB": {
+   "source_name": "Extensor pollicis brevis",
+   "sites": [
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      52.2,
+      4.6,
+      -6.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Ulna",
+     "xyz": [
+      34.6,
+      33.7,
+      15.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      19.9,
+      75.0,
+      6.0
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "AbPL": {
+   "source_name": "Abductor pollicis longus",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "MC1",
+     "xyz": [
+      65.9,
+      -29.7,
+      -17.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      51.3,
+      5.8,
+      -5.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "Ulna",
+     "xyz": [
+      44.6,
+      37.3,
+      6.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      11.0,
+      143.6,
+      15.9
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "AbPB": {
+   "source_name": "Abductor pollicis brevis",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP1",
+     "xyz": [
+      81.4,
+      -65.0,
+      -15.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC3",
+     "xyz": [
+      32.2,
+      -44.5,
+      -16.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Om",
+     "segment": "MC3",
+     "xyz": [
+      28.3,
+      -30.8,
+      -21.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC3",
+     "xyz": [
+      34.1,
+      -20.6,
+      -23.4
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FPBs": {
+   "source_name": "Flexor pollicis brevis -superficiales",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP1",
+     "xyz": [
+      74.0,
+      -68.1,
+      -18.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      29.1,
+      -42.3,
+      -17.1
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "OPP": {
+   "source_name": "Opponens pollicis",
+   "sites": [
+    {
+     "role": "Id",
+     "segment": "MC1",
+     "xyz": [
+      76.6,
+      -60.9,
+      -16.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ip",
+     "segment": "MC1",
+     "xyz": [
+      63.3,
+      -29.3,
+      -18.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC3",
+     "xyz": [
+      38.9,
+      -22.3,
+      -23.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC3",
+     "xyz": [
+      29.7,
+      -29.3,
+      -20.7
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FPL": {
+   "source_name": "Flexor pollicis longus",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "DP1",
+     "xyz": [
+      87.5,
+      -96.9,
+      -1.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP1",
+     "xyz": [
+      82.0,
+      -88.2,
+      -4.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP1",
+     "xyz": [
+      74.1,
+      -78.5,
+      -9.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC1",
+     "xyz": [
+      59.4,
+      -63.6,
+      -15.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      37.9,
+      -22.3,
+      -20.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Radius",
+     "xyz": [
+      33.1,
+      49.9,
+      -2.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Radius",
+     "xyz": [
+      19.4,
+      154.1,
+      0.5
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "AdPt": {
+   "source_name": "Adductor pollicis – transverse",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP1",
+     "xyz": [
+      68.1,
+      -74.2,
+      -5.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC3",
+     "xyz": [
+      26.4,
+      -67.7,
+      -2.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC3",
+     "xyz": [
+      28.6,
+      -37.2,
+      -9.4
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "AdPo": {
+   "source_name": "Adductor pollicis – oblique",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP1",
+     "xyz": [
+      68.1,
+      -74.2,
+      -5.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC3",
+     "xyz": [
+      28.6,
+      -37.2,
+      -9.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC3",
+     "xyz": [
+      31.9,
+      -32.1,
+      -13.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FPBd": {
+   "source_name": "Flexor pollicis brevis - deep",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP1",
+     "xyz": [
+      70.5,
+      -71.5,
+      -15.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      31.9,
+      -32.1,
+      -13.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      9.1,
+      124.3,
+      118.6
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ExtWrap2": {
+   "source_name": "Extensor wrap 2",
+   "sites": [
+    {
+     "role": "I1",
+     "segment": "DP2",
+     "xyz": [
+      42.2,
+      -164.4,
+      1.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "I2",
+     "segment": "MP2",
+     "xyz": [
+      45.0,
+      -151.9,
+      3.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "I3",
+     "segment": "MP2",
+     "xyz": [
+      44.4,
+      -136.8,
+      6.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "I4",
+     "segment": "PP2",
+     "xyz": [
+      45.4,
+      -130.8,
+      7.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "I5",
+     "segment": "PP2",
+     "xyz": [
+      52.5,
+      -133.3,
+      4.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "I6",
+     "segment": "PP2",
+     "xyz": [
+      38.9,
+      -135.3,
+      4.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "I7",
+     "segment": "PP2",
+     "xyz": [
+      47.1,
+      -106.6,
+      9.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "I8",
+     "segment": "PP2",
+     "xyz": [
+      51.6,
+      -99.8,
+      8.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "I9",
+     "segment": "PP2",
+     "xyz": [
+      59.4,
+      -100.0,
+      2.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "I10",
+     "segment": "PP2",
+     "xyz": [
+      39.1,
+      -102.0,
+      3.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "I11",
+     "segment": "MC2",
+     "xyz": [
+      50.7,
+      -84.0,
+      11.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "I12",
+     "segment": "MC2",
+     "xyz": [
+      44.8,
+      -85.1,
+      10.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "I12",
+     "segment": "MC2",
+     "xyz": [
+      44.8,
+      -85.9,
+      10.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "I13",
+     "segment": "MC2",
+     "xyz": [
+      43.9,
+      -34.0,
+      7.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "I14",
+     "segment": "MC2",
+     "xyz": [
+      37.2,
+      -35.3,
+      8.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "I15",
+     "segment": "Radius",
+     "xyz": [
+      30.5,
+      1.9,
+      9.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "I16",
+     "segment": "Radius",
+     "xyz": [
+      26.6,
+      3.9,
+      8.0
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "EDC": {
+   "source_name": "Extensor digitorum",
+   "sites": [
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      16.0,
+      86.6,
+      14.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      26.3,
+      223.9,
+      21.3
+     ],
+     "note": "Common origin"
+    }
+   ]
+  },
+  "EDC2": {
+   "source_name": "Extensor digitorum II",
+   "sites": [
+    {
+     "role": "Via",
+     "segment": "Radius",
+     "xyz": [
+      25.1,
+      89.2,
+      15.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      33.9,
+      212.4,
+      24.5
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "EI": {
+   "source_name": "Extensor indicis",
+   "sites": [
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      15.6,
+      43.8,
+      2.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      1.6,
+      99.6,
+      14.1
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDS2": {
+   "source_name": "Flexor digitorum superficiales II",
+   "sites": [
+    {
+     "role": "Iu",
+     "segment": "MP2",
+     "xyz": [
+      42.7,
+      -144.2,
+      -4.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ir",
+     "segment": "MP2",
+     "xyz": [
+      48.0,
+      -148.1,
+      -3.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP2",
+     "xyz": [
+      46.5,
+      -129.7,
+      -4.3
+     ],
+     "note": "PIP"
+    },
+    {
+     "role": "Via",
+     "segment": "PP2",
+     "xyz": [
+      47.2,
+      -114.3,
+      -3.7
+     ],
+     "note": "Split"
+    },
+    {
+     "role": "Via",
+     "segment": "PP2",
+     "xyz": [
+      46.5,
+      -104.4,
+      -8.2
+     ],
+     "note": "Mcp"
+    },
+    {
+     "role": "Via",
+     "segment": "MC2",
+     "xyz": [
+      43.5,
+      -84.8,
+      -9.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      31.3,
+      -30.7,
+      -20.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDS": {
+   "source_name": "Flexor digitorum superficiales common",
+   "sites": [
+    {
+     "role": "Od",
+     "segment": "Radius",
+     "xyz": [
+      39.1,
+      85.5,
+      -7.1
+     ],
+     "note": "Common origin"
+    },
+    {
+     "role": "O",
+     "segment": "Ulna",
+     "xyz": [
+      2.2,
+      196.9,
+      -8.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      -5.3,
+      224.3,
+      -25.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDP2": {
+   "source_name": "Flexor digitorum profundus II",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "DP2",
+     "xyz": [
+      45.5,
+      -163.2,
+      -5.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MP2",
+     "xyz": [
+      45.7,
+      -149.4,
+      -4.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MP2",
+     "xyz": [
+      45.6,
+      -138.7,
+      -6.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP2",
+     "xyz": [
+      47.1,
+      -127.2,
+      -1.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP2",
+     "xyz": [
+      47.9,
+      -106.1,
+      -3.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC2",
+     "xyz": [
+      44.1,
+      -86.2,
+      -6.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC2",
+     "xyz": [
+      36.9,
+      -55.2,
+      -10.6
+     ],
+     "note": "Origin of Carpals lumbricales"
+    },
+    {
+     "role": "Via",
+     "segment": "MC2",
+     "xyz": [
+      31.6,
+      -27.9,
+      -16.9
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "LU1": {
+   "source_name": "Lumbricales",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP2",
+     "xyz": [
+      59.3,
+      -103.0,
+      -2.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC2",
+     "xyz": [
+      36.9,
+      -55.2,
+      -10.6
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDP": {
+   "source_name": "Flexor digitorum profundus common",
+   "sites": [
+    {
+     "role": "Od",
+     "segment": "Radius",
+     "xyz": [
+      25.3,
+      72.3,
+      2.4
+     ],
+     "note": "Common origin"
+    },
+    {
+     "role": "Op",
+     "segment": "Radius",
+     "xyz": [
+      15.5,
+      153.7,
+      3.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "Ulna",
+     "xyz": [
+      2.9,
+      74.0,
+      0.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Om",
+     "segment": "Ulna",
+     "xyz": [
+      10.8,
+      134.1,
+      11.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "Ulna",
+     "xyz": [
+      10.2,
+      206.8,
+      19.8
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "PI2": {
+   "source_name": "Palmar Interosseus 2",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP2",
+     "xyz": [
+      39.7,
+      -103.9,
+      -1.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC2",
+     "xyz": [
+      38.4,
+      -88.3,
+      -4.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC2",
+     "xyz": [
+      39.1,
+      -45.5,
+      -4.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      33.7,
+      -45.1,
+      -5.0
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "DI1": {
+   "source_name": "Dorsal Interosseus",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP2",
+     "xyz": [
+      55.8,
+      -107.9,
+      0.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC2",
+     "xyz": [
+      57.9,
+      -88.3,
+      -4.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC2",
+     "xyz": [
+      46.9,
+      -71.0,
+      -2.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC2",
+     "xyz": [
+      46.4,
+      -49.7,
+      -5.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC1",
+     "xyz": [
+      61.7,
+      -56.7,
+      -6.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC1",
+     "xyz": [
+      53.0,
+      -39.2,
+      -6.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ExtWrap3": {
+   "source_name": "Extensor Wrap III",
+   "sites": [
+    {
+     "role": "M1",
+     "segment": "DP3",
+     "xyz": [
+      22.1,
+      -169.3,
+      -19.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "M2",
+     "segment": "MP3",
+     "xyz": [
+      24.3,
+      -156.9,
+      -8.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "M4",
+     "segment": "PP3",
+     "xyz": [
+      22.7,
+      -135.2,
+      -1.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "M5",
+     "segment": "PP3",
+     "xyz": [
+      29.8,
+      -138.1,
+      -3.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "M6",
+     "segment": "PP3",
+     "xyz": [
+      15.0,
+      -137.7,
+      -5.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "M7",
+     "segment": "PP3",
+     "xyz": [
+      26.8,
+      -109.1,
+      6.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "M8",
+     "segment": "PP3",
+     "xyz": [
+      26.9,
+      -102.7,
+      7.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "M9",
+     "segment": "PP3",
+     "xyz": [
+      36.5,
+      -103.9,
+      0.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "M10",
+     "segment": "PP3",
+     "xyz": [
+      18.1,
+      -102.3,
+      -2.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "M11",
+     "segment": "MC3",
+     "xyz": [
+      28.6,
+      -70.9,
+      9.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "M12",
+     "segment": "MC3",
+     "xyz": [
+      27.7,
+      -29.8,
+      9.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "M13",
+     "segment": "Radius",
+     "xyz": [
+      23.2,
+      1.0,
+      7.8
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDS3": {
+   "source_name": "Flexor digitorum Superficiales 3",
+   "sites": [
+    {
+     "role": "Iu",
+     "segment": "MP3",
+     "xyz": [
+      24.0,
+      -153.2,
+      -15.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ir",
+     "segment": "MP3",
+     "xyz": [
+      28.6,
+      -153.9,
+      -14.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP3",
+     "xyz": [
+      23.9,
+      -130.2,
+      -11.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP3",
+     "xyz": [
+      27.2,
+      -111.2,
+      -9.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP3",
+     "xyz": [
+      28.1,
+      -105.2,
+      -9.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      28.8,
+      -83.1,
+      -9.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      28.2,
+      -32.1,
+      -20.2
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDP3": {
+   "source_name": "Flexor digitorum profundus III",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "DP3",
+     "xyz": [
+      24.6,
+      -169.8,
+      -29.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MP3",
+     "xyz": [
+      27.8,
+      -153.9,
+      -15.8
+     ],
+     "note": "Distal part"
+    },
+    {
+     "role": "Via",
+     "segment": "MP3",
+     "xyz": [
+      25.3,
+      -139.6,
+      -14.3
+     ],
+     "note": "Proximal part"
+    },
+    {
+     "role": "Via",
+     "segment": "PP3",
+     "xyz": [
+      25.9,
+      -129.3,
+      -9.0
+     ],
+     "note": "Distal part"
+    },
+    {
+     "role": "Via",
+     "segment": "PP3",
+     "xyz": [
+      27.1,
+      -104.2,
+      -5.1
+     ],
+     "note": "Proximal part"
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      29.0,
+      -85.0,
+      -6.6
+     ],
+     "note": "Head"
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      27.4,
+      -57.1,
+      -8.3
+     ],
+     "note": "O Lumbr"
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      26.7,
+      -25.7,
+      -13.9
+     ],
+     "note": "Carpals"
+    }
+   ]
+  },
+  "LU2": {
+   "source_name": "Lumbricales 2",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP3",
+     "xyz": [
+      38.3,
+      -101.6,
+      -3.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      27.4,
+      -57.1,
+      -8.3
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "DI3": {
+   "source_name": "Dorsal Interosseus 3",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP3",
+     "xyz": [
+      18.8,
+      -103.6,
+      -4.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      19.7,
+      -84.6,
+      -1.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC3",
+     "xyz": [
+      25.3,
+      -73.5,
+      -2.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC3",
+     "xyz": [
+      26.6,
+      -47.4,
+      -3.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC4",
+     "xyz": [
+      17.5,
+      -72.1,
+      -0.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC4",
+     "xyz": [
+      20.4,
+      -49.9,
+      -0.8
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "DI2": {
+   "source_name": "Dorsal interosseus 2",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP3",
+     "xyz": [
+      35.6,
+      -104.6,
+      -0.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      37.3,
+      -90.2,
+      0.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC2",
+     "xyz": [
+      40.4,
+      -78.3,
+      3.9
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC2",
+     "xyz": [
+      38.5,
+      -46.0,
+      5.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC3",
+     "xyz": [
+      31.0,
+      -74.9,
+      -2.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC3",
+     "xyz": [
+      32.8,
+      -48.2,
+      -3.0
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ExtWrap4": {
+   "source_name": "Extensor Wrap 4",
+   "sites": [
+    {
+     "role": "R1",
+     "segment": "DP4",
+     "xyz": [
+      -8.4,
+      -160.0,
+      -7.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "R2",
+     "segment": "MP4",
+     "xyz": [
+      -6.3,
+      -148.2,
+      -2.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "R3",
+     "segment": "MP4",
+     "xyz": [
+      -5.3,
+      -131.2,
+      2.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "R4",
+     "segment": "PP4",
+     "xyz": [
+      -2.9,
+      -122.9,
+      3.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "R5",
+     "segment": "PP4",
+     "xyz": [
+      4.8,
+      -129.2,
+      1.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "R6",
+     "segment": "PP4",
+     "xyz": [
+      -7.6,
+      -126.5,
+      -0.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "R7",
+     "segment": "PP4",
+     "xyz": [
+      3.6,
+      -99.2,
+      6.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "R8",
+     "segment": "PP4",
+     "xyz": [
+      3.8,
+      -94.6,
+      6.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "R9",
+     "segment": "PP4",
+     "xyz": [
+      12.4,
+      -98.9,
+      0.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "R10",
+     "segment": "PP4",
+     "xyz": [
+      -1.8,
+      -92.5,
+      -0.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "R11",
+     "segment": "MC4",
+     "xyz": [
+      12.9,
+      -74.7,
+      8.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "R12",
+     "segment": "MC4",
+     "xyz": [
+      1.3,
+      -78.0,
+      -6.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "R13",
+     "segment": "MC4",
+     "xyz": [
+      3.4,
+      -67.1,
+      3.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "R14",
+     "segment": "MC4",
+     "xyz": [
+      17.1,
+      -30.7,
+      5.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "R15",
+     "segment": "MC4",
+     "xyz": [
+      26.4,
+      6.6,
+      5.1
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDS4": {
+   "source_name": "Flexor Digitorum Superficiales IV",
+   "sites": [
+    {
+     "role": "Iu",
+     "segment": "MP4",
+     "xyz": [
+      -4.1,
+      -142.1,
+      -8.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ir",
+     "segment": "MP4",
+     "xyz": [
+      -1.1,
+      -140.1,
+      -7.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP4",
+     "xyz": [
+      1.9,
+      -119.6,
+      -4.3
+     ],
+     "note": "PIP"
+    },
+    {
+     "role": "Via",
+     "segment": "PP4",
+     "xyz": [
+      6.2,
+      -105.0,
+      -6.2
+     ],
+     "note": "Split"
+    },
+    {
+     "role": "Via",
+     "segment": "PP4",
+     "xyz": [
+      8.1,
+      -98.5,
+      -8.4
+     ],
+     "note": "Mcp"
+    },
+    {
+     "role": "Via",
+     "segment": "MC4",
+     "xyz": [
+      13.0,
+      -80.5,
+      -13.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      25.3,
+      -30.2,
+      -20.1
+     ],
+     "note": "Carpals"
+    }
+   ]
+  },
+  "FDP4": {
+   "source_name": "Flexor Digitorum Profundus IV",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "DP4",
+     "xyz": [
+      -3.0,
+      -163.4,
+      -13.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MP4",
+     "xyz": [
+      -1.5,
+      -146.7,
+      -9.1
+     ],
+     "note": "Distal part"
+    },
+    {
+     "role": "Via",
+     "segment": "MP4",
+     "xyz": [
+      -0.7,
+      -134.1,
+      -8.7
+     ],
+     "note": "Proximal part"
+    },
+    {
+     "role": "Via",
+     "segment": "PP4",
+     "xyz": [
+      3.0,
+      -121.2,
+      -3.7
+     ],
+     "note": "Distal part"
+    },
+    {
+     "role": "Via",
+     "segment": "PP4",
+     "xyz": [
+      6.1,
+      -98.3,
+      -5.3
+     ],
+     "note": "Proximal part"
+    },
+    {
+     "role": "Via",
+     "segment": "MC4",
+     "xyz": [
+      13.7,
+      -79.2,
+      -9.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC4",
+     "xyz": [
+      18.0,
+      -58.6,
+      -11.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      24.4,
+      -25.2,
+      -14.5
+     ],
+     "note": "Carpals"
+    }
+   ]
+  },
+  "PI3": {
+   "source_name": "Palmar Interosseus 3",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP4",
+     "xyz": [
+      12.1,
+      -100.3,
+      -0.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC4",
+     "xyz": [
+      16.5,
+      -84.4,
+      -10.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC4",
+     "xyz": [
+      13.0,
+      -59.4,
+      -4.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC4",
+     "xyz": [
+      16.1,
+      -44.0,
+      -8.1
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "DI4": {
+   "source_name": "Dorsal Interosseus 4",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP4",
+     "xyz": [
+      -1.8,
+      -93.9,
+      -1.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC4",
+     "xyz": [
+      3.6,
+      -77.8,
+      -4.2
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC5",
+     "xyz": [
+      3.8,
+      -64.4,
+      -1.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC5",
+     "xyz": [
+      10.7,
+      -47.3,
+      -5.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC4",
+     "xyz": [
+      10.5,
+      -68.8,
+      -4.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Op",
+     "segment": "MC4",
+     "xyz": [
+      11.5,
+      -45.6,
+      -6.3
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ExtWrap5": {
+   "source_name": "Extensor Wrap V",
+   "sites": [
+    {
+     "role": "L1",
+     "segment": "DP5",
+     "xyz": [
+      -20.7,
+      -134.6,
+      -7.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "L2",
+     "segment": "MP5",
+     "xyz": [
+      -21.5,
+      -128.0,
+      -5.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "L3",
+     "segment": "MP5",
+     "xyz": [
+      -21.2,
+      -115.5,
+      1.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "L4",
+     "segment": "PP5",
+     "xyz": [
+      -19.2,
+      -109.7,
+      2.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "L5",
+     "segment": "PP5",
+     "xyz": [
+      -14.8,
+      -111.4,
+      3.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "L6",
+     "segment": "PP5",
+     "xyz": [
+      -24.0,
+      -110.1,
+      -2.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "L7",
+     "segment": "PP5",
+     "xyz": [
+      -12.9,
+      -87.8,
+      4.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "L8",
+     "segment": "PP5",
+     "xyz": [
+      -3.2,
+      -90.5,
+      -1.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "L9",
+     "segment": "PP5",
+     "xyz": [
+      -18.4,
+      -84.5,
+      -5.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "L10",
+     "segment": "PP5",
+     "xyz": [
+      -9.9,
+      -82.9,
+      4.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "L11",
+     "segment": "MC5",
+     "xyz": [
+      -0.6,
+      -65.6,
+      3.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "L12",
+     "segment": "MC5",
+     "xyz": [
+      -7.1,
+      -64.5,
+      -0.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "L13",
+     "segment": "MC5",
+     "xyz": [
+      10.1,
+      -26.6,
+      -3.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "L14",
+     "segment": "MC5",
+     "xyz": [
+      8.9,
+      -25.6,
+      -4.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "L15",
+     "segment": "Radius",
+     "xyz": [
+      15.3,
+      2.0,
+      1.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "L16",
+     "segment": "Radius",
+     "xyz": [
+      12.8,
+      1.9,
+      -2.9
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "EDM": {
+   "source_name": "Extensor Digiti Minimi",
+   "sites": [
+    {
+     "role": "Via",
+     "segment": "Ulna",
+     "xyz": [
+      4.4,
+      79.6,
+      11.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "Humerus",
+     "xyz": [
+      8.2,
+      166.7,
+      15.7
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "EDM4": {
+   "source_name": "Extensor Digiti",
+   "sites": [
+    {
+     "role": "O ring",
+     "segment": "Ulna",
+     "xyz": [
+      3.0,
+      105.6,
+      14.8
+     ],
+     "note": "Origin to ring finger"
+    }
+   ]
+  },
+  "FDM": {
+   "source_name": "Flexor Digiti Minimi",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP5",
+     "xyz": [
+      14.7,
+      -21.0,
+      -16.0
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      -13.4,
+      -92.3,
+      -11.3
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ADM": {
+   "source_name": "Abductor Digiti Minimi",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP5",
+     "xyz": [
+      -15.2,
+      -86.3,
+      -9.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      12.0,
+      -14.0,
+      -26.1
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "ODM": {
+   "source_name": "Opponens Digiti Minimi",
+   "sites": [
+    {
+     "role": "Id",
+     "segment": "MC5",
+     "xyz": [
+      -12.1,
+      -71.2,
+      -9.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ip",
+     "segment": "MC5",
+     "xyz": [
+      0.3,
+      -41.3,
+      -13.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "O",
+     "segment": "MC3",
+     "xyz": [
+      27.1,
+      -32.9,
+      -21.6
+     ],
+     "note": ""
+    }
+   ]
+  },
+  "FDS5": {
+   "source_name": "Flexor Digitorum Superficiales V",
+   "sites": [
+    {
+     "role": "Iu",
+     "segment": "MP5",
+     "xyz": [
+      -19.4,
+      -121.5,
+      -10.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Ir",
+     "segment": "MP5",
+     "xyz": [
+      -16.4,
+      -121.2,
+      -8.1
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP5",
+     "xyz": [
+      -13.3,
+      -106.3,
+      -4.1
+     ],
+     "note": "PIP"
+    },
+    {
+     "role": "Via",
+     "segment": "PP5",
+     "xyz": [
+      -10.8,
+      -99.1,
+      -5.3
+     ],
+     "note": "Split"
+    },
+    {
+     "role": "Via",
+     "segment": "PP5",
+     "xyz": [
+      -4.9,
+      -88.4,
+      -10.1
+     ],
+     "note": "MCP"
+    },
+    {
+     "role": "Via",
+     "segment": "MC5",
+     "xyz": [
+      6.9,
+      -76.5,
+      -10.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      22.6,
+      -28.9,
+      -21.4
+     ],
+     "note": "Carpals"
+    }
+   ]
+  },
+  "FDP5": {
+   "source_name": "Flexor Digitorum",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "DP5",
+     "xyz": [
+      -15.1,
+      -137.9,
+      -11.5
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MP5",
+     "xyz": [
+      -16.1,
+      -124.7,
+      -10.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MP5",
+     "xyz": [
+      -15.6,
+      -116.5,
+      -8.7
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "PP5",
+     "xyz": [
+      -20.8,
+      -102.7,
+      0.1
+     ],
+     "note": "Distal part"
+    },
+    {
+     "role": "Via",
+     "segment": "PP5",
+     "xyz": [
+      -8.0,
+      -92.3,
+      -5.3
+     ],
+     "note": "Proximal part"
+    },
+    {
+     "role": "Via",
+     "segment": "MC5",
+     "xyz": [
+      2.1,
+      -80.9,
+      -8.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC5",
+     "xyz": [
+      15.1,
+      -60.2,
+      -10.0
+     ],
+     "note": "O lumbr 4"
+    },
+    {
+     "role": "Via",
+     "segment": "MC3",
+     "xyz": [
+      35.8,
+      -26.6,
+      -13.9
+     ],
+     "note": "Carpals"
+    }
+   ]
+  },
+  "PI4": {
+   "source_name": "Palmar Interosseus 4",
+   "sites": [
+    {
+     "role": "I",
+     "segment": "PP5",
+     "xyz": [
+      -4.0,
+      -91.8,
+      -1.8
+     ],
+     "note": ""
+    },
+    {
+     "role": "Via",
+     "segment": "MC5",
+     "xyz": [
+      3.3,
+      -78.8,
+      -7.4
+     ],
+     "note": ""
+    },
+    {
+     "role": "Od",
+     "segment": "MC5",
+     "xyz": [
+      3.2,
+      -53.4,
+      -9.6
+     ],
+     "note": ""
+    },
+    {
+     "role": "Opu",
+     "segment": "MC5",
+     "xyz": [
+      20.8,
+      -26.8,
+      -16.3
+     ],
+     "note": ""
+    },
+    {
+     "role": "Opr",
+     "segment": "MC5",
+     "xyz": [
+      15.0,
+      -38.8,
+      -14.4
+     ],
+     "note": ""
+    }
+   ]
+  }
+ },
+ "joints": {
+  "Elbow": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.62,
+     0.07,
+     -0.78
+    ],
+    "pivot": [
+     19.2,
+     216.54,
+     7.06
+    ]
+   },
+   {
+    "name": "Pronation",
+    "direction": [
+     -0.07,
+     -1.0,
+     -0.06
+    ],
+    "pivot": [
+     9.54,
+     26.5,
+     -3.31
+    ]
+   }
+  ],
+  "Wrist": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.98,
+     -0.16,
+     -0.07
+    ],
+    "pivot": [
+     32.26,
+     -9.16,
+     -10.61
+    ]
+   },
+   {
+    "name": "Abduction",
+    "direction": [
+     -0.11,
+     0.04,
+     0.99
+    ],
+    "pivot": [
+     30.53,
+     -16.03,
+     -6.55
+    ]
+   }
+  ],
+  "CMC 1": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.27,
+     0.64,
+     -0.72
+    ],
+    "pivot": [
+     48.54,
+     -37.82,
+     -6.63
+    ]
+   },
+   {
+    "name": "Abduction",
+    "direction": [
+     -0.78,
+     -0.61,
+     -0.13
+    ],
+    "pivot": [
+     49.16,
+     -39.46,
+     -13.15
+    ]
+   }
+  ],
+  "MCP 1": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.67,
+     -0.07,
+     0.74
+    ],
+    "pivot": [
+     68.92,
+     -64.16,
+     -3.54
+    ]
+   }
+  ],
+  "IP 1": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.36,
+     -0.25,
+     0.9
+    ],
+    "pivot": [
+     88.26,
+     -89.46,
+     4.58
+    ]
+   }
+  ],
+  "MCP 2": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.99,
+     -0.11,
+     -0.09
+    ],
+    "pivot": [
+     47.3,
+     -92.88,
+     0.29
+    ]
+   },
+   {
+    "name": "Abduction",
+    "direction": [
+     0.0,
+     0.42,
+     0.91
+    ],
+    "pivot": [
+     47.24,
+     -93.18,
+     0.05
+    ]
+   }
+  ],
+  "PIP 2": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.99,
+     0.11,
+     -0.07
+    ],
+    "pivot": [
+     52.99,
+     -134.3,
+     2.76
+    ]
+   }
+  ],
+  "DIP 2": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.96,
+     0.17,
+     -0.21
+    ],
+    "pivot": [
+     49.47,
+     -155.97,
+     -0.29
+    ]
+   }
+  ],
+  "MCP 3": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.99,
+     0.06,
+     -0.08
+    ],
+    "pivot": [
+     31.83,
+     -92.51,
+     0.73
+    ]
+   },
+   {
+    "name": "Abduction",
+    "direction": [
+     -0.02,
+     -0.2,
+     -0.98
+    ],
+    "pivot": [
+     28.71,
+     -95.88,
+     -3.01
+    ]
+   }
+  ],
+  "PIP 3": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.99,
+     0.1,
+     -0.12
+    ],
+    "pivot": [
+     42.74,
+     -137.97,
+     -6.01
+    ]
+   }
+  ],
+  "DIP 3": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.97,
+     0.19,
+     -0.14
+    ],
+    "pivot": [
+     33.06,
+     -163.59,
+     -19.28
+    ]
+   }
+  ],
+  "MCP 4": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.97,
+     0.22,
+     -0.11
+    ],
+    "pivot": [
+     12.12,
+     -86.07,
+     -1.98
+    ]
+   },
+   {
+    "name": "Abduction",
+    "direction": [
+     -0.26,
+     -0.22,
+     -0.94
+    ],
+    "pivot": [
+     7.05,
+     -85.94,
+     -2.27
+    ]
+   }
+  ],
+  "PIP 4": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.88,
+     0.36,
+     -0.32
+    ],
+    "pivot": [
+     -2.65,
+     -125.6,
+     1.48
+    ]
+   }
+  ],
+  "DIP 4": [
+   {
+    "name": "Flexion",
+    "direction": [
+     -0.92,
+     0.18,
+     -0.35
+    ],
+    "pivot": [
+     -2.5,
+     -152.19,
+     -6.44
+    ]
+   }
+  ],
+  "MCP 5": [
+   {
+    "name": "MCP5f",
+    "direction": [
+     -0.91,
+     0.33,
+     -0.24
+    ],
+    "pivot": [
+     -2.44,
+     -79.11,
+     -3.2
+    ]
+   },
+   {
+    "name": "MCP5a",
+    "direction": [
+     -0.01,
+     -0.31,
+     -0.95
+    ],
+    "pivot": [
+     -6.01,
+     -79.66,
+     1.68
+    ]
+   }
+  ],
+  "PIP 5": [
+   {
+    "name": "PIP5",
+    "direction": [
+     -0.84,
+     0.28,
+     -0.47
+    ],
+    "pivot": [
+     -13.57,
+     -112.38,
+     0.66
+    ]
+   }
+  ],
+  "DIP 5": [
+   {
+    "name": "DIP5",
+    "direction": [
+     -0.91,
+     0.28,
+     -0.3
+    ],
+    "pivot": [
+     -17.2,
+     -129.98,
+     -9.24
+    ]
+   }
+  ]
+ }
+}

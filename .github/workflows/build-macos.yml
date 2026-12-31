@@ -1,0 +1,43 @@
+name: Build macOS disk images
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install build dependencies
+        run: python -m pip install . -r packaging/macos/requirements.txt
+      - name: Prepare offline reference data
+        run: |
+          anatomia-dados instalar --destino data/zanatomy
+          anatomia-dados otimizar --destino data/zanatomy
+      - name: Build, mount and test native disk image
+        run: bash packaging/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AnatomiaViva3D-macOS-${{ matrix.arch }}
+          path: release/AnatomiaViva3D-macOS-${{ matrix.arch }}-*.dmg
+          compression-level: 0
+          if-no-files-found: error
