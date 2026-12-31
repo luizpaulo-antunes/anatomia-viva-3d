@@ -6,6 +6,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$PSNativeCommandUseErrorActionPreference = $true
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $ProjectRoot
 
@@ -26,7 +27,18 @@ if (-not $SkipDataPreparation) {
     python -m anatomia_app.zanatomy instalar --destino "data\zanatomy"
     python -m anatomia_app.zanatomy verificar --destino "data\zanatomy"
     python -m anatomia_app.zanatomy otimizar --destino "data\zanatomy"
-    python -c "from pathlib import Path; from anatomia_app.hra_female import HRA_STRUCTURE_COUNT, load_atlas; atlas = load_atlas(Path('data/zanatomy'), 2000); assert atlas.structure_count == HRA_STRUCTURE_COUNT"
+    @'
+from pathlib import Path
+from anatomia_app.hra_female import HRA_STRUCTURE_COUNT, load_atlas, lod_cache_path
+from anatomia_app.zanatomy import LIGHTWEIGHT_CELL_LIMIT
+
+data = Path("data/zanatomy")
+assert lod_cache_path(data, LIGHTWEIGHT_CELL_LIMIT).is_file()
+atlas = load_atlas(data, LIGHTWEIGHT_CELL_LIMIT)
+assert atlas.structure_count == HRA_STRUCTURE_COUNT
+skin, = [atlas.meshes[item.id] for item in atlas.structures if item.is_body_surface]
+assert skin.n_cells > 90_000 and skin.n_open_edges == 0
+'@ | python -
 }
 
 python "tools\build_content_pack.py" --version $Version --output "release"

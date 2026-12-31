@@ -9,7 +9,7 @@ atlas_root = project_root / "data" / "zanatomy"
 
 required_files = list(atlas_root.glob("*.glb"))
 lightweight_files = list(atlas_root.glob("lod-v*-2000-*.glb.npz"))
-female_lightweight = atlas_root / "lod-v1-hra-female-v1.5-2000.npz"
+female_lightweight = atlas_root / "lod-v2-hra-female-v1.5-2000.npz"
 if (
     len(required_files) != 8
     or len(lightweight_files) != 7

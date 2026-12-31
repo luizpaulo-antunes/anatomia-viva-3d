@@ -26,7 +26,7 @@ A TA2 é o padrão internacional da IFAA/FIPAT para anatomia humana adulta. Foi 
 
 ### NIH/HuBMAP Human Reference Atlas
 
-O objeto integral `united-female` v1.5 constitui um segundo atlas, independente do masculino. Suas 888 malhas permanecem no espaço de coordenadas do Visible Human Female e abrangem os sistemas tegumentar, nervoso, muscular, reprodutor, digestório, urinário, circulatório, respiratório, linfático e esquelético. O SHA-256 do GLB é fixado e fonte, revisão, sexo, licença CC BY 4.0 e identificador ontológico aparecem em cada item.
+O objeto integral `united-female` v1.5 constitui um segundo atlas, independente do masculino. O aplicativo exibe 880 das 888 malhas. As oito peças da referência gestacional separada estão fora da posição anatômica neste corpo e são omitidas. As demais permanecem no espaço de coordenadas do Visible Human Female e abrangem os sistemas tegumentar, nervoso, muscular, reprodutor, digestório, urinário, circulatório, respiratório, linfático e esquelético. O SHA-256 do GLB é fixado e fonte, revisão, sexo, licença CC BY 4.0 e identificador ontológico aparecem em cada item.
 
 Ao alternar o seletor, o aplicativo remove da cena todas as malhas, pesquisas e índices do sexo anterior antes de carregar o novo atlas. Não há registro espacial, sobreposição ou compartilhamento de estruturas entre os modelos. A cobertura do HRA é desigual — detalhada em encéfalo, vísceras e vasos, mas menor em músculos e ossos individualizados — e essa lacuna é mantida visível em vez de ser preenchida com anatomia masculina.
 

@@ -19,7 +19,7 @@ Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a bibliot
 ## O que há no aplicativo
 
 - rotação, zoom, deslocamento e vistas anatômicas predefinidas;
-- dois modelos integrais e independentes no aplicativo: **masculino com 2.827 malhas** e **feminino com 888 malhas**;
+- dois modelos independentes no aplicativo: **masculino com 2.827 malhas** e **feminino com 880 malhas**;
 - seletor **Modelo anatômico: Masculino ou Feminino**; nunca há sobreposição ou reaproveitamento de estruturas entre os corpos;
 - ossos, articulações/ligamentos/fáscias, músculos, cardiovascular, linfático, nervoso e vísceras;
 - seleção pelo modelo ou pela árvore, com enquadramento anatômico regional estável;
@@ -35,14 +35,18 @@ Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a bibliot
 
 ## Cobertura anatômica
 
-A biblioteca contém dois atlas carregados separadamente, com nomes e sínteses didáticas em português e proveniência por estrutura. O modelo masculino usa as **2.827 malhas do Z-Anatomy**. O feminino usa o arquivo integral `united-female` v1.5 do Human Reference Atlas, com **888 malhas próprias** e identificadores FMA/UBERON quando fornecidos pela fonte. As definições em inglês não são mostradas como conteúdo de estudo.
+A biblioteca contém dois atlas carregados separadamente, com nomes e sínteses didáticas em português e proveniência por estrutura. O modelo masculino usa as **2.827 malhas do Z-Anatomy**. O feminino usa o arquivo integral `united-female` v1.5 do Human Reference Atlas, com **880 malhas próprias** e identificadores FMA/UBERON quando fornecidos pela fonte. As definições em inglês não são mostradas como conteúdo de estudo.
+
+Das 888 malhas do arquivo HRA, oito pertencem a uma referência gestacional separada e ficam fora desta vista do corpo.
+
+O modelo feminino abre em **Superfície**, com a pele visível. Para ver através dela, escolha **Interior** ou um sistema, como **Órgãos**. Use **Superfície** para voltar ao rosto e ao contorno corporal.
 
 O seletor **Modelo anatômico** fica na barra superior. Ao trocar o sexo, o aplicativo descarrega o atlas atual e abre o outro em seu espaço de coordenadas original. Assim, uma busca no modelo feminino consulta exclusivamente estruturas femininas, e uma busca no masculino consulta exclusivamente estruturas masculinas.
 
 | Modelo independente | Fonte | Malhas selecionáveis |
 | --- | --- | ---: |
 | Masculino | Z-Anatomy 2026.09 | 2.827 |
-| Feminino | NIH/HuBMAP HRA `united-female` v1.5 | 888 |
+| Feminino | NIH/HuBMAP HRA `united-female` v1.5 | 880 |
 
 Os modelos têm granularidades diferentes. O HRA feminino é especialmente detalhado em sistema nervoso, órgãos internos, circulação e anatomia reprodutiva, mas possui menos músculos e ossos individualizados que o Z-Anatomy. A interface informa essa diferença em vez de preencher lacunas femininas com malhas masculinas.
 
@@ -108,7 +112,7 @@ Ao selecionar uma estrutura, a câmera enquadra uma região coerente — por exe
 
 ### Desempenho em computadores básicos
 
-No Windows com até 12 GB de RAM, o aplicativo ativa automaticamente o **modo leve**. Cada sexo tem seu próprio cache 3D pré-otimizado, e somente um modelo permanece carregado na memória. O modo leve reduz triângulos e desliga a suavização de tela mais cara sem remover estruturas ou informações.
+No Windows com até 12 GB de RAM, o aplicativo ativa automaticamente o **modo leve**. Cada sexo tem seu próprio cache 3D pré-otimizado, e somente um modelo permanece carregado na memória. No modelo feminino, o modo leve reserva cerca de 98 mil triângulos para a superfície do corpo, incluindo o rosto. O modo leve reduz triângulos e desliga a suavização de tela mais cara sem remover estruturas ou informações.
 
 Para forçar um perfil ao executar pelo código-fonte, defina `ANATOMIA_3D_QUALIDADE=leve` ou `ANATOMIA_3D_QUALIDADE=detalhada`. O instalador para Windows já inclui o cache leve; para prepará-lo manualmente, execute `anatomia-dados otimizar`.
 

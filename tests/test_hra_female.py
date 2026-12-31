@@ -5,11 +5,19 @@ import numpy as np
 
 from anatomia_app.hra_female import (
     HRA_FILENAME,
+    HRA_EXCLUDED_GESTATIONAL_COUNT,
+    HRA_SOURCE_STRUCTURE_COUNT,
     HRA_STRUCTURE_COUNT,
     _accessor,
+    _has_ancestor_named,
+    _hra_cell_limit,
+    lod_cache_path,
     _translated_name,
 )
-from anatomia_app.main_window import anatomical_profile_allows
+from anatomia_app.main_window import (
+    anatomical_profile_allows,
+    structure_is_visible_by_default,
+)
 from anatomia_app.catalog import Structure
 from anatomia_app.zanatomy import SOURCE_FILES
 
@@ -17,7 +25,9 @@ from anatomia_app.zanatomy import SOURCE_FILES
 def test_full_female_model_is_pinned_as_an_independent_source() -> None:
     source = next(item for item in SOURCE_FILES if item.name == HRA_FILENAME)
 
-    assert HRA_STRUCTURE_COUNT == 888
+    assert HRA_SOURCE_STRUCTURE_COUNT == 888
+    assert HRA_EXCLUDED_GESTATIONAL_COUNT == 8
+    assert HRA_STRUCTURE_COUNT == 880
     assert source.size == 211_624_968
     assert source.sha256 == "472567a56896b9b7890508da6501fbf858e56aaa30745365f7a71ade782b529c"
     assert "humanatlas.io" in source.url
@@ -44,6 +54,20 @@ def test_female_terms_are_presented_in_portuguese() -> None:
     assert ta2 == ""
 
 
+def test_gestational_reference_descendants_are_detected() -> None:
+    document = {
+        "nodes": [
+            {"name": "root", "children": [1]},
+            {"name": "VH_F_placenta", "children": [2]},
+            {"name": "VH_F_amnion", "mesh": 0},
+        ]
+    }
+    parents = {1: 0, 2: 1}
+
+    assert _has_ancestor_named(document, parents, 2, "VH_F_placenta")
+    assert not _has_ancestor_named(document, parents, 2, "VH_F_skin_of_body")
+
+
 def test_models_never_share_sex_specific_structures() -> None:
     male = Structure("male", "Próstata", "Prostata", "Órgãos e vísceras", "", "", anatomical_profile="masculino")
     female = Structure("female", "Útero", "Uterus", "Órgãos e vísceras", "", "", anatomical_profile="feminino")
@@ -52,3 +76,30 @@ def test_models_never_share_sex_specific_structures() -> None:
     assert not anatomical_profile_allows(male, "feminino")
     assert anatomical_profile_allows(female, "feminino")
     assert not anatomical_profile_allows(female, "masculino")
+
+
+def test_female_overview_starts_with_the_body_surface_only() -> None:
+    surface = Structure(
+        "skin",
+        "Contorno corporal",
+        "Cutis",
+        "Órgãos e vísceras",
+        "",
+        "",
+        anatomical_profile="feminino",
+        is_body_surface=True,
+    )
+
+    assert anatomical_profile_allows(surface, "feminino")
+    assert structure_is_visible_by_default(surface, "feminino")
+    organ = Structure("utero", "Útero", "Uterus", "Órgãos e vísceras", "", "", anatomical_profile="feminino")
+    assert not structure_is_visible_by_default(organ, "feminino")
+
+
+def test_lightweight_skin_keeps_a_whole_body_budget_and_rejects_old_cache(tmp_path) -> None:
+    # Only the continuous body surface needs the larger budget.
+    assert _hra_cell_limit("VH_F_skin", 2000) == 98_304
+    assert _hra_cell_limit("VH_F_retina_R", 2000) == 2000
+    assert _hra_cell_limit("VH_F_skin", None) is None
+    assert _hra_cell_limit("VH_F_skin", 150_000) == 150_000
+    assert lod_cache_path(tmp_path, 2000).name != "lod-v1-hra-female-v1.5-2000.npz"

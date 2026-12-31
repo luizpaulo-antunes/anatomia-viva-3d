@@ -16,6 +16,7 @@ class Structure:
     details: tuple[tuple[str, str], ...] = ()
     region: str = ""
     anatomical_profile: str = "comum"
+    is_body_surface: bool = False
 
     @property
     def search_text(self) -> str:

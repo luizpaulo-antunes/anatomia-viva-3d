@@ -33,7 +33,10 @@ from .atlas import AtlasModel
 from .catalog import STRUCTURES, Structure
 from .bodyparts3d import current_attribution, is_installed, load_meshes, model_label
 from .geometry import BONE_COLOR, MUSCLE_COLOR, build_demo_meshes
-from .hra_female import HRA_STRUCTURE_COUNT, load_atlas as load_hra_female
+from .hra_female import (
+    HRA_STRUCTURE_COUNT,
+    load_atlas as load_hra_female,
+)
 from .zanatomy import (
     ATLAS_VERSION,
     TOTAL_DOWNLOAD_SIZE,
@@ -81,6 +84,12 @@ def anatomical_profile_allows(structure: Structure, profile: str) -> bool:
         structure_profile == "comum"
         or profile == "ambos"
         or structure_profile == profile
+    )
+
+
+def structure_is_visible_by_default(structure: Structure, profile: str) -> bool:
+    return anatomical_profile_allows(structure, profile) and (
+        profile != "feminino" or structure.is_body_surface
     )
 
 
@@ -482,9 +491,9 @@ class AnatomyWindow(QMainWindow):
         row.addWidget(hide)
         layout.addLayout(row)
 
-        show_all = QPushButton("Exibir todas as estruturas")
-        show_all.clicked.connect(self._show_all)
-        layout.addWidget(show_all)
+        self.show_all_button = QPushButton("Exibir todas as estruturas")
+        self.show_all_button.clicked.connect(self._show_all)
+        layout.addWidget(self.show_all_button)
         panel.setMinimumWidth(280)
         return panel
 
@@ -505,6 +514,10 @@ class AnatomyWindow(QMainWindow):
             action.triggered.connect(callback)
             toolbar.addAction(action)
         toolbar.addSeparator()
+        self.exterior_action = toolbar.addAction("Superfície")
+        self.exterior_action.setToolTip("Mostrar a pele do corpo feminino")
+        self.exterior_action.triggered.connect(lambda: self._show_all(defaults_only=True))
+        self.exterior_action.setVisible(False)
         layers = (
             ("Tudo", None),
             ("Ossos", "Sistema esquelético"),
@@ -517,6 +530,8 @@ class AnatomyWindow(QMainWindow):
             action = QAction(label, self)
             action.triggered.connect(lambda _checked=False, value=system: self._show_system(value))
             toolbar.addAction(action)
+            if system is None:
+                self.all_systems_action = action
         toolbar.addSeparator()
         toolbar.addWidget(QLabel(" Modelo anatômico: "))
         self.profile_selector = QComboBox()
@@ -569,6 +584,10 @@ class AnatomyWindow(QMainWindow):
             specular_power=12,
             render=False,
         )
+        if self.anatomical_profile == "feminino":
+            # Use the continuous skin's point normals without asking PyVista
+            # to duplicate and split every internal organ in the composite.
+            self.atlas_actor.prop.interpolation = "phong"
         for block_index, structure_id in enumerate(identifiers, start=1):
             attributes = mapper.block_attr[block_index]
             structure = self.catalog[structure_id]
@@ -577,7 +596,7 @@ class AnatomyWindow(QMainWindow):
                 SYSTEM_COLORS.get(structure.system, MUSCLE_COLOR),
             )
             self.actors[structure_id] = StructureActor(attributes)
-            attributes.visible = anatomical_profile_allows(
+            attributes.visible = structure_is_visible_by_default(
                 structure, self.anatomical_profile
             )
             self.block_ids[block_index] = structure_id
@@ -616,7 +635,7 @@ class AnatomyWindow(QMainWindow):
             item.setCheckState(
                 0,
                 Qt.CheckState.Checked
-                if anatomical_profile_allows(structure, self.anatomical_profile)
+                if structure_is_visible_by_default(structure, self.anatomical_profile)
                 else Qt.CheckState.Unchecked,
             )
             self.items[structure.id] = item
@@ -795,16 +814,16 @@ class AnatomyWindow(QMainWindow):
         )
 
     def _replace_model(self, atlas: AtlasModel) -> None:
-        if atlas.label.startswith("Z-Anatomy"):
-            self.anatomical_profile = "masculino"
-            self.profile_selector.blockSignals(True)
-            self.profile_selector.setCurrentIndex(0)
-            self.profile_selector.blockSignals(False)
-        elif atlas.label.startswith("HRA feminino"):
-            self.anatomical_profile = "feminino"
-            self.profile_selector.blockSignals(True)
-            self.profile_selector.setCurrentIndex(1)
-            self.profile_selector.blockSignals(False)
+        female = any(structure.is_body_surface for structure in atlas.structures)
+        self.anatomical_profile = "feminino" if female else "masculino"
+        self.profile_selector.blockSignals(True)
+        self.profile_selector.setCurrentIndex(1 if female else 0)
+        self.profile_selector.blockSignals(False)
+        self.exterior_action.setVisible(female)
+        self.all_systems_action.setText("Interior" if female else "Tudo")
+        self.show_all_button.setText(
+            "Exibir estruturas internas" if female else "Exibir todas as estruturas"
+        )
         if self.plotter.iren is not None:
             self.plotter.disable_picking()
         self.plotter.clear()
@@ -831,7 +850,7 @@ class AnatomyWindow(QMainWindow):
         self.opacity.setEnabled(False)
         self._populate_scene()
         self._populate_tree()
-        self._show_all()
+        self._show_all(defaults_only=True)
         self._show_welcome()
         profile = " • modo leve" if self.render_cell_limit is not None else ""
         self.model_badge.setText(f"  Modelo: {atlas.label}{profile}  ")
@@ -862,12 +881,14 @@ class AnatomyWindow(QMainWindow):
     def _update_anatomy_content(self) -> None:
         existing = installed_zanatomy_dir()
         if existing is not None:
-            if self.atlas.label.startswith(("Z-Anatomy", "HRA feminino")):
+            if self.atlas.label.startswith(
+                ("Z-Anatomy", "HRA feminino", "Feminino Visible Human")
+            ):
                 QMessageBox.information(
                     self,
                     "Modelos completos instalados",
                     f"O modelo masculino Z-Anatomy {ATLAS_VERSION} e o modelo feminino "
-                    f"HRA com {HRA_STRUCTURE_COUNT} estruturas estão instalados e íntegros. "
+                    f"com {HRA_STRUCTURE_COUNT} estruturas estão instalados e íntegros. "
                     "Use o seletor Modelo anatômico para alternar entre eles.",
                 )
                 return
@@ -890,7 +911,7 @@ class AnatomyWindow(QMainWindow):
             self,
             "Instalar atlas moderno",
             f"A biblioteca contém dois modelos independentes: masculino Z-Anatomy "
-            f"com 2.827 estruturas e feminino HRA com {HRA_STRUCTURE_COUNT}. O download "
+            f"com 2.827 estruturas e feminino com {HRA_STRUCTURE_COUNT}. O download "
             f"ocupa aproximadamente {size_mb:.0f} MB. Deseja instalar agora?",
         )
         if answer != QMessageBox.StandardButton.Yes:
@@ -1033,14 +1054,18 @@ class AnatomyWindow(QMainWindow):
             self._restore_structure_opacities()
             self.plotter.render()
 
-    def _show_all(self) -> None:
+    def _show_all(self, _checked: bool = False, *, defaults_only: bool = False) -> None:
         self._restore_structure_opacities()
         self.active_focus_bounds = None
         self.active_filter_bounds = None
         self._tree_updating = True
         for structure_id, actor in self.actors.items():
-            visible = anatomical_profile_allows(
-                self.catalog[structure_id], self.anatomical_profile
+            structure = self.catalog[structure_id]
+            visible = (
+                structure_is_visible_by_default(structure, self.anatomical_profile)
+                if defaults_only
+                else anatomical_profile_allows(structure, self.anatomical_profile)
+                and not structure.is_body_surface
             )
             actor.visibility = visible
             self.structure_opacities[structure_id] = 1.0
@@ -1072,6 +1097,7 @@ class AnatomyWindow(QMainWindow):
             structure = self.catalog[structure_id]
             matches_system = (
                 (system is None or structure.system == system)
+                and not getattr(structure, "is_body_surface", False)
                 and anatomical_profile_allows(structure, anatomical_profile)
             )
             structure_bounds = tuple(

@@ -4,7 +4,7 @@ O pacote final é publicado como `AnatomiaViva3D-Windows.zip`, com uma cópia ve
 
 Download permanente da versão mais recente: [AnatomiaViva3D-Windows.zip](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/latest/download/AnatomiaViva3D-Windows.zip).
 
-O Setup instala por usuário, sem exigir privilégios de administrador, cria atalhos e registra um desinstalador. Python, PySide6, PyVista, VTK e DracoPy são incluídos pelo PyInstaller. O modelo masculino Z-Anatomy com 2.827 malhas e o modelo feminino HRA com 888 malhas próprias também são incluídos; o uso normal funciona offline.
+O Setup instala por usuário, sem exigir privilégios de administrador, cria atalhos e registra um desinstalador. Python, PySide6, PyVista, VTK e DracoPy são incluídos pelo PyInstaller. O modelo masculino Z-Anatomy com 2.827 malhas e o modelo feminino HRA com 880 estruturas selecionáveis também são incluídos; o uso normal funciona offline.
 
 ## Atualizações após a instalação
 

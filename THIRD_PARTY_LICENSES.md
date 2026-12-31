@@ -67,4 +67,4 @@ O aplicativo inclui como modelo feminino independente o objeto de referência in
 - Repositório de releases históricas: https://github.com/hubmapconsortium/ccf-releases
 - Licença dos objetos de referência: CC BY 4.0, conforme os metadados do HRA
 
-Cada uma das 888 estruturas informa no aplicativo a fonte, a revisão, o sexo do modelo, a licença e o identificador FMA/UBERON disponível. A cobertura e a granularidade do HRA não são iguais às do Z-Anatomy; nenhuma lacuna feminina é preenchida com geometria masculina.
+Cada uma das 880 estruturas exibidas informa no aplicativo a fonte, a revisão, o sexo do modelo, a licença e o identificador FMA/UBERON disponível. A cobertura e a granularidade do HRA não são iguais às do Z-Anatomy; nenhuma lacuna feminina é preenchida com geometria masculina.

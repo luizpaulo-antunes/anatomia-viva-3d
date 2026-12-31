@@ -24,11 +24,17 @@ from .zanatomy import (
 
 HRA_FILENAME = "hra-female-united-v1.5.glb"
 HRA_VERSION = "united-female v1.5"
-HRA_STRUCTURE_COUNT = 888
+HRA_SOURCE_STRUCTURE_COUNT = 888
+HRA_EXCLUDED_GESTATIONAL_COUNT = 8
+HRA_STRUCTURE_COUNT = HRA_SOURCE_STRUCTURE_COUNT - HRA_EXCLUDED_GESTATIONAL_COUNT
 HRA_SOURCE = "https://humanatlas.io/3d-reference-library"
 HRA_LICENSE = "CC BY 4.0 — NIH/HuBMAP Human Reference Atlas"
-LOD_SCHEMA = 1
+LOD_SCHEMA = 2
 ProgressCallback = Callable[[int, int, str], None]
+
+GESTATIONAL_REFERENCE_ROOT = "VH_F_placenta"
+BODY_SURFACE_NODE = "VH_F_skin"
+BODY_SURFACE_COLOR = "#c9987a"
 
 ROOT_SYSTEMS = {
     "VH_F_integumentary_system": ("Órgãos e vísceras", "Sistema tegumentar"),
@@ -346,6 +352,17 @@ def _root_system(document: dict, parents: dict[int, int], index: int) -> tuple[s
     return ROOT_SYSTEMS.get(name, ("Órgãos e vísceras", "Sistema não classificado"))
 
 
+def _has_ancestor_named(
+    document: dict, parents: dict[int, int], index: int, name: str
+) -> bool:
+    current: int | None = index
+    while current is not None:
+        if document["nodes"][current].get("name") == name:
+            return True
+        current = parents.get(current)
+    return False
+
+
 def _identifier(node: dict, mesh_index: int) -> str:
     ontology = node.get("extras", {}).get("ontologyid", "")
     digest = hashlib.sha1(f"{node.get('name')}:{ontology}:{mesh_index}".encode()).hexdigest()[:16]
@@ -354,6 +371,14 @@ def _identifier(node: dict, mesh_index: int) -> str:
 
 def lod_cache_path(data_dir: Path, cell_limit: int) -> Path:
     return data_dir / f"lod-v{LOD_SCHEMA}-hra-female-v1.5-{cell_limit}.npz"
+
+
+def _hra_cell_limit(mesh_name: str, limit: int | None) -> int | None:
+    # One skin mesh covers the whole body. The ordinary per-organ limit
+    # reduces its entire head to ~170 triangles and opens the closed surface.
+    if mesh_name == BODY_SURFACE_NODE and limit is not None:
+        return max(limit, 98_304)
+    return limit
 
 
 def build_lod_cache(
@@ -366,7 +391,8 @@ def build_lod_cache(
     total = len(document.get("meshes", []))
     for mesh_index in range(total):
         points, triangles, normals, _color = _decode_mesh(document, binary, mesh_index)
-        points, triangles, _normals = _simplify_geometry(points, triangles, normals, cell_limit)
+        limit = _hra_cell_limit(document["meshes"][mesh_index]["name"], cell_limit)
+        points, triangles, _normals = _simplify_geometry(points, triangles, normals, limit)
         arrays[f"p{mesh_index}"] = np.asarray(points, dtype=np.float32)
         arrays[f"t{mesh_index}"] = np.asarray(triangles, dtype=np.int32)
         if progress:
@@ -397,6 +423,13 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
         for node_index, node in enumerate(document.get("nodes", [])):
             if "mesh" not in node:
                 continue
+            # HRA supplies placenta, amnion and umbilical structures as a
+            # separate gestational reference object in front of the body.
+            # They are not spatially registered inside this non-pregnant body.
+            if _has_ancestor_named(
+                document, parents, node_index, GESTATIONAL_REFERENCE_ROOT
+            ):
+                continue
             mesh_index = int(node["mesh"])
             if cache is not None and f"p{mesh_index}" in cache and f"t{mesh_index}" in cache:
                 points = np.asarray(cache[f"p{mesh_index}"])
@@ -406,19 +439,34 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
             else:
                 points, triangles, normals, color = _decode_mesh(document, binary, mesh_index)
                 points, triangles, normals = _simplify_geometry(
-                    points, triangles, normals, max_cells_per_structure
+                    points, triangles, normals,
+                    _hra_cell_limit(document["meshes"][mesh_index]["name"], max_cells_per_structure),
                 )
             identifier = _identifier(node, mesh_index)
             meshes[identifier] = _polydata(
                 points, triangles, normals, GLTF_TO_APP @ transforms[node_index]
             )
-            colors[identifier] = color
+            is_body_surface = node.get("name") == BODY_SURFACE_NODE
+            if is_body_surface and normals is None:
+                # Decimation drops point normals. Reconstruct them without
+                # splitting vertices, so the skin stays a single closed surface.
+                meshes[identifier].compute_normals(
+                    cell_normals=False, split_vertices=False, inplace=True,
+                )
+            colors[identifier] = BODY_SURFACE_COLOR if is_body_surface else color
             label = _source_label(node)
             side = _side(node, label)
             portuguese, latin, ta2_id = _translated_name(label, ta2)
             suffix = f" — lado {side}" if side else ""
             system, subsystem = _root_system(document, parents, node_index)
             study = build_study_content(portuguese, label, system, "")
+            region = (
+                "Corpo inteiro"
+                if is_body_surface
+                else "Pelve e períneo"
+                if subsystem == "Sistema reprodutor feminino"
+                else study.region
+            )
             extras = node.get("extras", {})
             structures.append(
                 Structure(
@@ -430,7 +478,7 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
                     study.function,
                     (
                         ("Sistema HRA", subsystem),
-                        ("Região anatômica", study.region),
+                        ("Região anatômica", region),
                         ("Lateralidade", side.capitalize() if side else "Não se aplica ou não informada"),
                         ("Identificador ontológico", extras.get("ontologyid", "Não informado")),
                         ("Identificador TA2", ta2_id or "Não associado automaticamente"),
@@ -438,8 +486,9 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
                         ("Fonte geométrica", f"NIH/HuBMAP HRA {HRA_VERSION}"),
                         ("Licença desta malha", HRA_LICENSE),
                     ),
-                    study.region,
+                    region,
                     "feminino",
+                    is_body_surface,
                 )
             )
     finally:
@@ -452,15 +501,18 @@ def load_atlas(data_dir: Path, max_cells_per_structure: int | None = None) -> At
     return AtlasModel(
         meshes=meshes,
         structures=tuple(structures),
-        label=f"HRA feminino {HRA_VERSION}",
+        label="Feminino — Human Reference Atlas",
         version=HRA_VERSION,
         source=HRA_SOURCE,
         license_name=HRA_LICENSE,
-        attribution="NIH/HuBMAP Human Reference Atlas — Visible Human Female",
-        revision="united-female v1.5; GLB fixado por SHA-256",
+        attribution="NIH/HuBMAP Human Reference Atlas",
+        revision=HRA_VERSION,
         coverage_note=(
-            f"{HRA_STRUCTURE_COUNT} estruturas do modelo feminino independente. "
-            "A cobertura segue os órgãos de referência disponíveis no HRA e não reutiliza malhas masculinas."
+            f"{HRA_STRUCTURE_COUNT} estruturas no espaço nativo do HRA feminino. "
+            "O atlas inclui a superfície corporal e as estruturas internas segmentadas "
+            "pela fonte. A cobertura de ossos e músculos é parcial. "
+            f"As {HRA_EXCLUDED_GESTATIONAL_COUNT} malhas da referência gestacional "
+            "são um conjunto separado e ficam fora da cena."
         ),
         colors=colors,
     )
