@@ -12,12 +12,12 @@ Atlas anatômico 3D local e interativo para estudo. Permite explorar estruturas,
 
 ## Download para macOS
 
-A versão **0.6.1** inclui o aplicativo e os dados para uso offline em MacBooks com **macOS 15 ou posterior**. No menu Apple → **Sobre Este Mac**, confira o chip ou processador.
+A versão **0.6.2** inclui o aplicativo e os dados para uso offline em MacBooks com **macOS 15 ou posterior**. No menu Apple → **Sobre Este Mac**, confira o chip ou processador.
 
 | MacBook | Imagem de disco |
 | --- | --- |
-| Chip Apple (série M) | [Baixar para Apple Silicon (arm64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.1/AnatomiaViva3D-macOS-arm64-0.6.1.dmg) |
-| Processador Intel | [Baixar para Intel (x86_64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.1/AnatomiaViva3D-macOS-x86_64-0.6.1.dmg) |
+| Chip Apple (série M) | [Baixar para Apple Silicon (arm64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.2/AnatomiaViva3D-macOS-arm64-0.6.2.dmg) |
+| Processador Intel | [Baixar para Intel (x86_64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.2/AnatomiaViva3D-macOS-x86_64-0.6.2.dmg) |
 
 Abra o DMG, arraste **Anatomia Viva 3D** para **Aplicativos** e abra a cópia instalada. Os pacotes têm assinatura local ad hoc.
 
@@ -32,6 +32,10 @@ Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a bibliot
 Selecione **Feminino** e abra **Estudar um sistema em 3D** para escolher ossos, nervos dos membros, encéfalo e medula, músculos, órgãos, vasos ou articulações. Gire o modelo e clique numa estrutura para ver nome, localização e função. O atalho de nervos dos braços e pernas mostra os trajetos junto ao esqueleto. Para estudar um osso específico, abra **Ossos de corpo inteiro** ou use a busca.
 
 [Esqueleto feminino com os nervos dos membros em 3D](docs/imagens/esqueleto-feminino-nervos.jpg).
+
+Em **Músculos do ombro**, veja supraespinal, infraespinal, subescapular e deltoide dos dois lados, com escápulas e úmeros da mesma paciente. O complemento MuscleMap adiciona 32 superfícies musculares dessa aquisição. O redondo menor não tem uma malha própria nesta referência. [MuscleMap](https://github.com/MuscleMap/MuscleMap).
+
+[Ver os músculos do ombro](docs/imagens/musculos-femininos-ombro.jpg) · [Ver o plexo braquial](docs/imagens/plexo-braquial-feminino.jpg).
 
 ## O que há no aplicativo
 
@@ -59,15 +63,15 @@ No painel esquerdo, escolha **Modelo anatômico** e depois **Referência 3D**. A
 | Masculino | Anatomia interna · Z-Anatomy, em sete sistemas | 2.827 |
 | Masculino | Superfície · HRA Visible Human Male | 1 |
 | Feminino | Corpo e órgãos · HRA (v1.5 com complemento v1.10) | 949 |
-| Feminino | Tomografia segmentada da cabeça às coxas proximais · TotalSegmentator s1380 | 113 |
+| Feminino | Músculos, órgãos, vasos e ossos · s1380 | 145 |
 | Feminino | Antebraço, punho e mão direitos · Vrije Universiteit Amsterdam | 68 |
-| Feminino | Esqueleto e nervos dos membros · BoneHub | 157 |
+| Feminino | Esqueleto e nervos dos membros · BoneHub | 221 |
 | Feminino | Musculatura da pelve e dos membros inferiores · University of Denver | 76 |
 | Feminino | Nervos periféricos · REVA (trajetos digitalizados) | 44 |
 
-As seis referências femininas somam **1.407 itens selecionáveis**. Os 949 do HRA correspondem ao modelo principal. Uma mesma estrutura pode aparecer em diferentes aquisições, e um item pode representar um órgão, um grupo de ossos, um trajeto nervoso ou os marcos de uma articulação. A contagem masculina de 2.827 refere-se à anatomia interna do Z-Anatomy.
+As seis referências femininas somam **1.503 itens selecionáveis**. Os 949 do HRA correspondem ao modelo principal. Uma mesma estrutura pode aparecer em diferentes aquisições, e um item pode representar um órgão, um grupo de ossos, um trajeto nervoso ou os marcos de uma articulação. A contagem masculina de 2.827 refere-se à anatomia interna do Z-Anatomy.
 
-Na referência **Órgãos, vasos e ossos em posição**, você pode selecionar as 113 superfícies extraídas da mesma aquisição feminina, entre elas as costelas, as vértebras, os lobos pulmonares, o coração, as veias cavas, os rins, os glúteos e a medula espinal. Os fêmures terminam nas coxas proximais. Na referência **Antebraço e mão direita**, os 68 itens são 46 grupos de pontos musculares, cinco expansões extensoras e 17 articulações com 24 eixos de rotação medidos em dissecção. As esferas indicam os pontos medidos e as linhas representam as ligações entre eles. [TotalSegmentator](https://doi.org/10.5281/zenodo.10047292) · [Dados da mão e do antebraço](https://doi.org/10.6084/m9.figshare.4434791.v1).
+Na referência **Músculos, órgãos, vasos e ossos · s1380**, você pode selecionar 145 superfícies da mesma aquisição feminina, entre elas as costelas, as vértebras, os lobos pulmonares, o coração, as veias cavas, os rins, os glúteos e a medula espinal. Os fêmures terminam nas coxas proximais. Na referência **Antebraço e mão direita**, os 68 itens são 46 grupos de pontos musculares, cinco expansões extensoras e 17 articulações com 24 eixos de rotação medidos em dissecção. As esferas indicam os pontos medidos e as linhas representam as ligações entre eles. [TotalSegmentator](https://doi.org/10.5281/zenodo.10047292) · [Dados da mão e do antebraço](https://doi.org/10.6084/m9.figshare.4434791.v1).
 
 Em **Estudo → Tomografia feminina**, escolha a aquisição, o plano axial, coronal ou sagital e a janela para osso, pulmão ou tecidos moles. A opção **Volume 3D** permite girar a tomografia. Os três volumes vêm de duas aquisições femininas.
 
@@ -75,13 +79,13 @@ Em **Estudo → Tomografia feminina**, escolha a aquisição, o plano axial, cor
 | --- | --- | --- |
 | Visible Human Female (NLM) | Corpo inteiro | 434 cortes axiais espaçados de 4 mm |
 | Visible Human Female (NLM), mesma doadora | Cabeça e face | 225 cortes axiais consecutivos, voxels de 1 × 1 × 1 mm |
-| TotalSegmentator s1380 | Da cabeça às coxas proximais | 271 cortes axiais de 3 mm, no espaço das 113 superfícies segmentadas |
+| TotalSegmentator s1380 | Da cabeça às coxas proximais | 271 cortes axiais de 3 mm, no espaço das 145 superfícies segmentadas |
 
 Para examinar o relevo facial ou os ossos do nariz e das órbitas, abra o volume de **cabeça e face** e alterne entre as janelas de tecidos moles e osso. As imagens permitem estudar tecidos em continuidade, inclusive nas regiões que ainda aguardam segmentação individual. Crédito dos dados Visible Human Female: *Courtesy of the U.S. National Library of Medicine*. [Visible Human Project](https://www.nlm.nih.gov/research/visible/visible_human.html).
 
 O esqueleto feminino inclui crânio, mandíbula, costelas, mãos e pés. Cada malha pode reunir mais de um osso. A aquisição original é parcial no cotovelo direito; as três peças afetadas estão identificadas. No corpo feminino HRA, **Interior** expõe as estruturas sob a pele e **Superfície** restaura a vista externa. O complemento da revisão v1.10 acrescenta 48 malhas de discos intervertebrais e seus núcleos e 21 de anatomia oral. As oito peças gestacionais separadas do corpo no GLB original ficam fora da cena.
 
-Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervo vago e ramos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. O esqueleto feminino inclui 14 trajetos didáticos bilaterais do ciático, femoral, tibial, fibular comum, mediano, ulnar e radial. Os trajetos têm posição e espessura aproximadas e cobrem os nervos principais desses membros. [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system) · [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK554335/). A referência muscular feminina de Denver cobre a pelve e os membros inferiores.
+Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervo vago e ramos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. Sobre o esqueleto feminino estão **78 trajetos didáticos**. Eles incluem raízes, troncos, divisões e fascículos do plexo braquial, nervos do ombro e ramos dos membros como safeno, fibular profundo e plantares. A geometria indica o percurso aproximado. [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system) · [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK526056/). A referência muscular feminina de Denver cobre a pelve e os membros inferiores.
 
 **Dados → Consultar terminologia anatômica (TA2)** abre os 7.297 registros da tabela de nomenclatura distribuída com o aplicativo. A consulta aceita nome em português, latim, inglês ou identificador, inclusive para termos sem representação 3D.
 

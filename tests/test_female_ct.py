@@ -48,3 +48,21 @@ def test_light_mode_preserves_ct_catalog(atlas):
     assert light.meshes.keys() == atlas.meshes.keys()
     assert all(4 <= mesh.n_cells <= 2000 for mesh in light.meshes.values())
     assert light.meshes["female_ct_liver"].n_cells < atlas.meshes["female_ct_liver"].n_cells
+
+
+def test_musclemap_adds_bilateral_meshes_in_the_native_female_ct_frame():
+    from anatomia_app.references import load_reference
+
+    reference = load_reference("feminino", "ct", None, 2000)
+    assert reference.structure_count == 145
+    muscles = [item for item in reference.structures if item.id.startswith("female_musclemap_")]
+    assert len(muscles) == 32
+    for item in muscles:
+        assert item.anatomical_profile == "feminino" and reference.meshes[item.id].n_cells
+    for key in (210, 211, 212, 214):
+        left = reference.meshes[f"female_musclemap_{key}1"]
+        right = reference.meshes[f"female_musclemap_{key}2"]
+        assert left.center[0] > 0 > right.center[0]
+        for mesh, side in ((left, "left"), (right, "right")):
+            scapula = reference.meshes[f"female_ct_scapula_{side}"]
+            assert np.linalg.norm(np.array(mesh.center) - scapula.center) < .15

@@ -429,8 +429,8 @@ class AnatomyWindow(QMainWindow):
         self.study_selector = QComboBox()
         self.study_selector.setAccessibleName("Estudar um sistema em 3D")
         self.study_selector.setPlaceholderText("Estudar um sistema em 3D")
-        for label, key, system in FEMALE_STUDY:
-            self.study_selector.addItem(label, (key, system))
+        for label, key, system, region in FEMALE_STUDY:
+            self.study_selector.addItem(label, (key, system, region))
         self.study_selector.setCurrentIndex(-1)
         self.study_selector.activated.connect(self._open_study)
         layout.addWidget(self.study_selector)
@@ -607,7 +607,7 @@ class AnatomyWindow(QMainWindow):
             specular_power=12,
             render=False,
         )
-        if self.has_skin or self.reference == "skeleton":
+        if self.has_skin or self.reference in {"skeleton", "ct"}:
             # Use precomputed point normals without duplicating the composite geometry.
             self.atlas_actor.prop.interpolation = "phong"
         for block_index, structure_id in enumerate(identifiers, start=1):
@@ -715,7 +715,7 @@ class AnatomyWindow(QMainWindow):
                 self.tree.setCurrentItem(self.items[identifier])
 
     def _open_study(self, index: int) -> None:
-        key, system = self.study_selector.itemData(index)
+        key, system, region = self.study_selector.itemData(index)
         self.study_selector.setCurrentIndex(-1)
         if self.reference != key:
             self._load_reference("feminino", key)
@@ -723,7 +723,8 @@ class AnatomyWindow(QMainWindow):
             self.search.clear()
             self._show_all()
             if system:
-                self._show_system(system, bone_context=key == "skeleton" and system == "Sistema nervoso")
+                context = key == "skeleton" and system == "Sistema nervoso" or region == "Ombro"
+                self._show_system(system, bone_context=context, region=region)
 
     def _open_ct_viewer(self):
         regional = self.reference == "ct"
@@ -1167,7 +1168,8 @@ class AnatomyWindow(QMainWindow):
         self.plotter.reset_camera(render=False)
         self.plotter.render()
 
-    def _show_system(self, system: str | None, *, bone_context: bool = False) -> None:
+    def _show_system(self, system: str | None, *, bone_context: bool = False,
+                     region: str | None = None) -> None:
         # A layer change while studying a structure must not discard the
         # student's position, orientation, or zoom.  Only objects intersecting
         # the active anatomical frame are enabled; "Exibir todas" is the
@@ -1178,12 +1180,14 @@ class AnatomyWindow(QMainWindow):
         self._restore_structure_opacities()
         self._tree_updating = True
         visible_count = 0
+        regional_meshes = []
         anatomical_profile = getattr(self, "anatomical_profile", "masculino")
         for structure_id, actor in self.actors.items():
             structure = self.catalog[structure_id]
+            target = (system is None or structure.system == system) and (region is None or structure.region == region)
+            context_bone = bone_context and structure.system == "Sistema esquelético"
             matches_system = (
-                (system is None or structure.system == system
-                 or (bone_context and structure.system == "Sistema esquelético"))
+                (target or context_bone)
                 and (self.reference == "skin" or not structure.is_body_surface)
                 and anatomical_profile_allows(structure, anatomical_profile)
             )
@@ -1201,14 +1205,18 @@ class AnatomyWindow(QMainWindow):
                     )
             visible = matches_system and matches_focus
             actor.visibility = visible
-            if self.reference == "skeleton":
-                actor.opacity = 0.24 if bone_context and structure.system == "Sistema esquelético" else 1.0
-            visible_count += int(visible and (system is None or structure.system == system))
+            if self.reference in {"skeleton", "ct"}:
+                actor.opacity = 0.24 if context_bone else 1.0
+            visible_count += int(visible and target)
+            if region and visible and target:
+                regional_meshes.append(self.meshes[structure_id])
             self.items[structure_id].setCheckState(
                 0, Qt.CheckState.Checked if visible else Qt.CheckState.Unchecked
             )
         self._tree_updating = False
-        if focus_bounds is None:
+        if regional_meshes:
+            self.plotter.reset_camera(bounds=combined_bounds(regional_meshes), render=False)
+        elif focus_bounds is None:
             self.plotter.reset_camera(render=False)
         self.plotter.render()
         label = "todas as estruturas" if system is None else system.lower()

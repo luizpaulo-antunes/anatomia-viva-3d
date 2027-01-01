@@ -7,6 +7,7 @@ import numpy as np
 import pyvista as pv
 
 from .catalog import Structure
+from .female_nerve_branches import BRANCHES, SHOULDER, plexus_paths
 
 SYSTEM = "Sistema nervoso"
 SOURCE = "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system"
@@ -68,16 +69,19 @@ PATHS = (
 
 
 def add_limb_nerves(atlas):
-    """Add fourteen selectable schematic nerve paths to the female skeleton."""
+    """Add selectable schematic nerve paths to the female skeleton."""
     structures = list(atlas.structures)
     meshes = dict(atlas.meshes)
     colors = dict(atlas.colors)
-    for code, name, latin, region, roots, course, function, left, right in PATHS:
+    paths = (*PATHS, *BRANCHES, *plexus_paths())
+    main_nerves = {path[0] for path in PATHS}
+    for code, name, latin, region, roots, course, function, left, right in paths:
         for side, points in (("esquerdo", left), ("direito", right)):
             identifier = f"female_nerve_{code}_{side}"
             length_mm = sum(dist(a, b) for a, b in zip(points, points[1:]))
             curve = pv.Spline(np.asarray(points) / 1000, n_points=max(24, int(length_mm / 5)))
-            meshes[identifier] = curve.tube(radius=.0018, n_sides=10)
+            radius = .0018 if code in main_nerves else .0013
+            meshes[identifier] = curve.tube(radius=radius, n_sides=10)
             colors[identifier] = "#f6bf47"
             structures.append(Structure(
                 id=identifier, name=f"{name} — lado {side}", latin_name=latin, system=SYSTEM,
@@ -85,11 +89,13 @@ def add_limb_nerves(atlas):
                 details=(("Raízes usuais", roots),
                          ("Representação", "Trajeto didático desenhado no esqueleto feminino. "
                           "Posição e espessura aproximadas, com foco nas relações anatômicas."),
-                         ("Referências anatômicas", f"{SOURCE} · {SOURCE_DETAIL}")),
+                         ("Referências anatômicas",
+                          "https://www.ncbi.nlm.nih.gov/books/NBK526056/" if region == SHOULDER
+                          else f"{SOURCE} · {SOURCE_DETAIL}")),
             ))
     return replace(
         atlas, structures=tuple(structures), meshes=meshes, colors=colors,
         label="Esqueleto e nervos dos membros — Feminino",
         coverage_note=atlas.coverage_note +
-        " Inclui 14 trajetos didáticos dos membros desenhados a partir dos marcos ósseos.",
+        f" Inclui {2 * (len(paths))} trajetos nervosos didáticos bilaterais.",
     )

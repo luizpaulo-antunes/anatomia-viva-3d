@@ -39,7 +39,7 @@ def test_bilateral_limb_nerves_use_the_female_skeleton_frame():
 
     atlas = load_reference("feminino", "skeleton", None, 2000)
     nerves = [item for item in atlas.structures if item.system == "Sistema nervoso"]
-    assert len(nerves) == 14 and atlas.structure_count == 157
+    assert len(nerves) == 78 and atlas.structure_count == 221
     assert set(atlas.meshes) == set(atlas.catalog) == set(atlas.colors)
     for item in nerves:
         assert item.anatomical_profile == "feminino"
@@ -52,3 +52,17 @@ def test_bilateral_limb_nerves_use_the_female_skeleton_frame():
         sciatic = atlas.meshes[f"female_nerve_ciatico_{side}"]
         tibial = atlas.meshes[f"female_nerve_tibial_{side}"]
         assert abs(sciatic.bounds[4] - tibial.bounds[5]) < .005
+
+
+def test_brachial_plexus_encodes_the_bilateral_root_trunk_division_cord_sequence():
+    from anatomia_app.female_nerve_branches import plexus_paths
+
+    paths = {item[0]: item[-2:] for item in plexus_paths()}
+    assert len(paths) == 17
+    for side in (0, 1):
+        assert paths["raiz_c5"][side][-1] == paths["tronco_superior"][side][0]
+        assert paths["raiz_c6"][side][-1] == paths["tronco_superior"][side][0]
+        assert paths["tronco_medio"][side][-1] == paths["div_ant_medio"][side][0]
+        assert paths["div_ant_medio"][side][-1] == paths["fasciculo_lateral"][side][0]
+        for level in ("superior", "medio", "inferior"):
+            assert paths[f"div_post_{level}"][side][-1] == paths["fasciculo_posterior"][side][0]

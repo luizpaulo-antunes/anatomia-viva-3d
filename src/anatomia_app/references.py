@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from unicodedata import normalize, combining
 
-from . import female_ct, female_hand, female_limb_nerves, female_supplements, female_vagus, hra_female, male_surface, zanatomy
+from . import female_ct, female_ct_muscles, female_hand, female_limb_nerves, female_supplements, female_vagus, hra_female, male_surface, zanatomy
 
 
 REFERENCES = {
@@ -15,20 +15,23 @@ REFERENCES = {
         ("muscles", "Musculatura da pelve e pernas"),
         ("hand", "Antebraço e mão direita · VU"),
         ("vagus", "Nervo vago e ramos · REVA"),
-        ("ct", "Órgãos, vasos e ossos em posição · s1380"),
+        ("ct", "Músculos, órgãos, vasos e ossos · s1380"),
     ),
 }
 FEMALE_STUDY = (
-    ("Ossos de corpo inteiro", "skeleton", "Sistema esquelético"),
-    ("Nervos dos braços e pernas", "skeleton", "Sistema nervoso"),
-    ("Encéfalo, medula e nervos ópticos", "primary", "Sistema nervoso"),
-    ("Nervo vago e seus ramos", "vagus", "Sistema nervoso"),
-    ("Músculos da pelve e pernas", "muscles", "Sistema muscular"),
-    ("Mão e antebraço direitos", "hand", None),
-    ("Órgãos e vísceras", "primary", "Órgãos e vísceras"),
-    ("Artérias e veias", "primary", "Sistema cardiovascular"),
-    ("Sistema linfático", "primary", "Sistema linfático"),
-    ("Articulações e ligamentos", "primary", "Articulações, ligamentos e fáscias"),
+    ("Ossos de corpo inteiro", "skeleton", "Sistema esquelético", None),
+    ("Nervos dos braços e pernas", "skeleton", "Sistema nervoso", None),
+    ("Plexo braquial e nervos do ombro", "skeleton", "Sistema nervoso", "Ombro e plexo braquial"),
+    ("Encéfalo, medula e nervos ópticos", "primary", "Sistema nervoso", None),
+    ("Nervo vago e seus ramos", "vagus", "Sistema nervoso", None),
+    ("Músculos do ombro", "ct", "Sistema muscular", "Ombro"),
+    ("Músculos do pescoço", "ct", "Sistema muscular", "Pescoço"),
+    ("Músculos da pelve e pernas", "muscles", "Sistema muscular", None),
+    ("Mão e antebraço direitos", "hand", None, None),
+    ("Órgãos e vísceras", "primary", "Órgãos e vísceras", None),
+    ("Artérias e veias", "primary", "Sistema cardiovascular", None),
+    ("Sistema linfático", "primary", "Sistema linfático", None),
+    ("Articulações e ligamentos", "primary", "Articulações, ligamentos e fáscias", None),
 )
 EXTRA_LOADERS = {
     ("feminino", "skeleton"): female_supplements.load_skeleton,
@@ -51,6 +54,8 @@ def load_reference(profile, reference, data_dir, limit):
         atlas = EXTRA_LOADERS[profile, reference](max_cells_per_structure=limit)
         if reference == "skeleton":
             atlas = female_limb_nerves.add_limb_nerves(atlas)
+        if reference == "ct":
+            atlas = female_ct_muscles.add_muscles(atlas, limit)
     if atlas.anatomical_profile != profile:
         raise ValueError("A referência carregada pertence a outro modelo.")
     return atlas

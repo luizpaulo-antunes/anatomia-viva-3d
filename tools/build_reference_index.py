@@ -13,7 +13,7 @@ def build(data_dir):
         for key, _ in references:
             atlas = load_reference(profile, key, data_dir, 2000)
             index[profile][key] = [
-                [s.id, s.name, search_key(" ".join((s.name, s.latin_name, s.system, s.region)))]
+                [s.id, s.name, search_key(" ".join((s.name, s.latin_name, s.system, s.region, dict(s.details).get("Sinônimos", ""))))]
                 for s in atlas.structures
             ]
     INDEX_FILE.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
