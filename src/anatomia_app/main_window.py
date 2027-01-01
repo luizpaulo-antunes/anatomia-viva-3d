@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
 from vtkmodules.vtkCommonDataModel import vtkPlanes
 from vtkmodules.vtkFiltersGeneral import vtkExtractSelectedFrustum
 
-from .references import REFERENCES, load_reference, reference_index, search_key
+from .references import FEMALE_STUDY, REFERENCES, load_reference, reference_index, search_key
 from .ct_viewer import CTViewer
 from .atlas import AtlasModel
 from .catalog import STRUCTURES, Structure
@@ -426,9 +426,14 @@ class AnatomyWindow(QMainWindow):
         self.reference_selector = QComboBox()
         self.reference_selector.currentIndexChanged.connect(self._change_reference)
         layout.addWidget(self.reference_selector)
-        self.ct_button = QPushButton("Abrir tomografia em cortes e 3D")
-        self.ct_button.clicked.connect(self._open_ct_viewer)
-        layout.addWidget(self.ct_button)
+        self.study_selector = QComboBox()
+        self.study_selector.setAccessibleName("Estudar um sistema em 3D")
+        self.study_selector.setPlaceholderText("Estudar um sistema em 3D")
+        for label, key, system in FEMALE_STUDY:
+            self.study_selector.addItem(label, (key, system))
+        self.study_selector.setCurrentIndex(-1)
+        self.study_selector.activated.connect(self._open_study)
+        layout.addWidget(self.study_selector)
         title = QLabel("Estruturas anatômicas")
         title.setObjectName("panelTitle")
         layout.addWidget(title)
@@ -560,6 +565,10 @@ class AnatomyWindow(QMainWindow):
         self.model_badge = QLabel(f"  Modelo: {self.model_source}{profile}  ")
         toolbar.addWidget(self.model_badge)
 
+        study_menu = self.menuBar().addMenu("Estudo")
+        self.ct_action = study_menu.addAction("Tomografia feminina…")
+        self.ct_action.triggered.connect(self._open_ct_viewer)
+
         data_menu = self.menuBar().addMenu("Dados")
         update_content = QAction("Instalar/atualizar atlas moderno…", self)
         update_content.triggered.connect(self._update_anatomy_content)
@@ -598,9 +607,8 @@ class AnatomyWindow(QMainWindow):
             specular_power=12,
             render=False,
         )
-        if self.has_skin:
-            # Use the continuous skin's point normals without asking PyVista
-            # to duplicate and split every internal organ in the composite.
+        if self.has_skin or self.reference == "skeleton":
+            # Use precomputed point normals without duplicating the composite geometry.
             self.atlas_actor.prop.interpolation = "phong"
         for block_index, structure_id in enumerate(identifiers, start=1):
             attributes = mapper.block_attr[block_index]
@@ -705,6 +713,17 @@ class AnatomyWindow(QMainWindow):
             self._load_reference(self.anatomical_profile, key)
             if self.reference == key and identifier in self.items:
                 self.tree.setCurrentItem(self.items[identifier])
+
+    def _open_study(self, index: int) -> None:
+        key, system = self.study_selector.itemData(index)
+        self.study_selector.setCurrentIndex(-1)
+        if self.reference != key:
+            self._load_reference("feminino", key)
+        if self.reference == key:
+            self.search.clear()
+            self._show_all()
+            if system:
+                self._show_system(system, bone_context=key == "skeleton" and system == "Sistema nervoso")
 
     def _open_ct_viewer(self):
         regional = self.reference == "ct"
@@ -877,7 +896,9 @@ class AnatomyWindow(QMainWindow):
         self.reference_selector.setCurrentIndex(self.reference_selector.findData(self.reference))
         self.reference_selector.blockSignals(False)
         mixed = self.has_skin and any(not item.is_body_surface for item in self.structures)
-        self.ct_button.setVisible(self.anatomical_profile == "feminino")
+        female = self.anatomical_profile == "feminino"
+        self.study_selector.setVisible(female)
+        self.ct_action.setEnabled(female)
         self.exterior_action.setVisible(mixed)
         self.all_systems_action.setText("Interior" if mixed else "Tudo")
         self.show_all_button.setText("Exibir estruturas internas" if mixed else "Exibir todas as estruturas")
@@ -918,7 +939,8 @@ class AnatomyWindow(QMainWindow):
         self._populate_tree()
         if self.search.text():
             self._filter_tree(self.search.text())
-        self._show_all(defaults_only=True)
+        female_interior = self.anatomical_profile == "feminino" and reference == "primary"
+        self._show_all(defaults_only=not female_interior)
         self._show_welcome()
         profile = " • modo leve" if self.render_cell_limit is not None else ""
         self.model_badge.setText(f"  Modelo: {atlas.label}{profile}  ")
@@ -1131,6 +1153,7 @@ class AnatomyWindow(QMainWindow):
                 and (self.reference == "skin" or not structure.is_body_surface)
             )
             actor.visibility = visible
+            actor.opacity = 1.0
             self.structure_opacities[structure_id] = 1.0
             self.items[structure_id].setCheckState(
                 0, Qt.CheckState.Checked if visible else Qt.CheckState.Unchecked
@@ -1144,7 +1167,7 @@ class AnatomyWindow(QMainWindow):
         self.plotter.reset_camera(render=False)
         self.plotter.render()
 
-    def _show_system(self, system: str | None) -> None:
+    def _show_system(self, system: str | None, *, bone_context: bool = False) -> None:
         # A layer change while studying a structure must not discard the
         # student's position, orientation, or zoom.  Only objects intersecting
         # the active anatomical frame are enabled; "Exibir todas" is the
@@ -1159,7 +1182,8 @@ class AnatomyWindow(QMainWindow):
         for structure_id, actor in self.actors.items():
             structure = self.catalog[structure_id]
             matches_system = (
-                (system is None or structure.system == system)
+                (system is None or structure.system == system
+                 or (bone_context and structure.system == "Sistema esquelético"))
                 and (self.reference == "skin" or not structure.is_body_surface)
                 and anatomical_profile_allows(structure, anatomical_profile)
             )
@@ -1177,7 +1201,9 @@ class AnatomyWindow(QMainWindow):
                     )
             visible = matches_system and matches_focus
             actor.visibility = visible
-            visible_count += int(visible)
+            if self.reference == "skeleton":
+                actor.opacity = 0.24 if bone_context and structure.system == "Sistema esquelético" else 1.0
+            visible_count += int(visible and (system is None or structure.system == system))
             self.items[structure_id].setCheckState(
                 0, Qt.CheckState.Checked if visible else Qt.CheckState.Unchecked
             )

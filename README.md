@@ -12,12 +12,12 @@ Atlas anatômico 3D local e interativo para estudo. Permite explorar estruturas,
 
 ## Download para macOS
 
-A versão **0.6.0** inclui o aplicativo e os dados para uso offline em MacBooks com **macOS 15 ou posterior**. No menu Apple → **Sobre Este Mac**, confira o chip ou processador.
+A versão **0.6.1** inclui o aplicativo e os dados para uso offline em MacBooks com **macOS 15 ou posterior**. No menu Apple → **Sobre Este Mac**, confira o chip ou processador.
 
 | MacBook | Imagem de disco |
 | --- | --- |
-| Chip Apple (série M) | [Baixar para Apple Silicon (arm64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.0/AnatomiaViva3D-macOS-arm64-0.6.0.dmg) |
-| Processador Intel | [Baixar para Intel (x86_64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.0/AnatomiaViva3D-macOS-x86_64-0.6.0.dmg) |
+| Chip Apple (série M) | [Baixar para Apple Silicon (arm64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.1/AnatomiaViva3D-macOS-arm64-0.6.1.dmg) |
+| Processador Intel | [Baixar para Intel (x86_64)](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/download/v0.6.1/AnatomiaViva3D-macOS-x86_64-0.6.1.dmg) |
 
 Abra o DMG, arraste **Anatomia Viva 3D** para **Aplicativos** e abra a cópia instalada. Os pacotes têm assinatura local ad hoc.
 
@@ -26,6 +26,12 @@ Abra o DMG, arraste **Anatomia Viva 3D** para **Aplicativos** e abra a cópia in
 [**Baixar o instalador do Anatomia Viva 3D (.zip)**](https://github.com/luizpaulo-antunes/anatomia-viva-3d/releases/latest/download/AnatomiaViva3D-Windows.zip)
 
 Extraia o ZIP e execute `AnatomiaViva3D-Setup-<versão>.exe`. Python e a biblioteca anatômica já acompanham o instalador.
+
+## Estudar anatomia em casa
+
+Selecione **Feminino** e abra **Estudar um sistema em 3D** para escolher ossos, nervos dos membros, encéfalo e medula, músculos, órgãos, vasos ou articulações. Gire o modelo e clique numa estrutura para ver nome, localização e função. O atalho de nervos dos braços e pernas mostra os trajetos junto ao esqueleto. Para estudar um osso específico, abra **Ossos de corpo inteiro** ou use a busca.
+
+[Esqueleto feminino com os nervos dos membros em 3D](docs/imagens/esqueleto-feminino-nervos.jpg).
 
 ## O que há no aplicativo
 
@@ -55,15 +61,15 @@ No painel esquerdo, escolha **Modelo anatômico** e depois **Referência 3D**. A
 | Feminino | Corpo e órgãos · HRA (v1.5 com complemento v1.10) | 949 |
 | Feminino | Tomografia segmentada da cabeça às coxas proximais · TotalSegmentator s1380 | 113 |
 | Feminino | Antebraço, punho e mão direitos · Vrije Universiteit Amsterdam | 68 |
-| Feminino | Esqueleto de corpo inteiro · BoneHub | 143 |
+| Feminino | Esqueleto e nervos dos membros · BoneHub | 157 |
 | Feminino | Musculatura da pelve e dos membros inferiores · University of Denver | 76 |
 | Feminino | Nervos periféricos · REVA (trajetos digitalizados) | 44 |
 
-As seis referências femininas somam **1.393 itens selecionáveis**. Os 949 do HRA correspondem ao modelo principal. Uma mesma estrutura pode aparecer em diferentes aquisições, e um item pode representar um órgão, um grupo de ossos, um trajeto nervoso ou os marcos de uma articulação. A contagem masculina de 2.827 refere-se à anatomia interna do Z-Anatomy.
+As seis referências femininas somam **1.407 itens selecionáveis**. Os 949 do HRA correspondem ao modelo principal. Uma mesma estrutura pode aparecer em diferentes aquisições, e um item pode representar um órgão, um grupo de ossos, um trajeto nervoso ou os marcos de uma articulação. A contagem masculina de 2.827 refere-se à anatomia interna do Z-Anatomy.
 
-Na referência **TotalSegmentator**, você pode selecionar as 113 superfícies extraídas da mesma aquisição feminina, entre elas as costelas, as vértebras, os lobos pulmonares, o coração, as veias cavas, os rins, os glúteos e a medula espinal. Os fêmures terminam nas coxas proximais. Na referência **Antebraço e mão direita**, os 68 itens são 46 grupos de pontos musculares, cinco expansões extensoras e 17 articulações com 24 eixos de rotação medidos em dissecção. As esferas indicam os pontos medidos e as linhas representam as ligações entre eles. [TotalSegmentator](https://doi.org/10.5281/zenodo.10047292) · [Dados da mão e do antebraço](https://doi.org/10.6084/m9.figshare.4434791.v1).
+Na referência **Órgãos, vasos e ossos em posição**, você pode selecionar as 113 superfícies extraídas da mesma aquisição feminina, entre elas as costelas, as vértebras, os lobos pulmonares, o coração, as veias cavas, os rins, os glúteos e a medula espinal. Os fêmures terminam nas coxas proximais. Na referência **Antebraço e mão direita**, os 68 itens são 46 grupos de pontos musculares, cinco expansões extensoras e 17 articulações com 24 eixos de rotação medidos em dissecção. As esferas indicam os pontos medidos e as linhas representam as ligações entre eles. [TotalSegmentator](https://doi.org/10.5281/zenodo.10047292) · [Dados da mão e do antebraço](https://doi.org/10.6084/m9.figshare.4434791.v1).
 
-Em **Feminino → Abrir tomografia em cortes e 3D**, escolha a aquisição, o plano axial, coronal ou sagital e a janela para osso, pulmão ou tecidos moles. A opção **Volume 3D** permite girar a tomografia. Os três volumes vêm de duas aquisições femininas.
+Em **Estudo → Tomografia feminina**, escolha a aquisição, o plano axial, coronal ou sagital e a janela para osso, pulmão ou tecidos moles. A opção **Volume 3D** permite girar a tomografia. Os três volumes vêm de duas aquisições femininas.
 
 | Aquisição | Região | Resolução do volume distribuído |
 | --- | --- | --- |
@@ -75,11 +81,7 @@ Para examinar o relevo facial ou os ossos do nariz e das órbitas, abra o volume
 
 O esqueleto feminino inclui crânio, mandíbula, costelas, mãos e pés. Cada malha pode reunir mais de um osso. A aquisição original é parcial no cotovelo direito; as três peças afetadas estão identificadas. No corpo feminino HRA, **Interior** expõe as estruturas sob a pele e **Superfície** restaura a vista externa. O complemento da revisão v1.10 acrescenta 48 malhas de discos intervertebrais e seus núcleos e 21 de anatomia oral. As oito peças gestacionais separadas do corpo no GLB original ficam fora da cena.
 
-Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervos periféricos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. A árvore periférica completa dos membros, incluindo os nervos ciático, mediano e radial, ainda não está modelada no corpo feminino. A referência muscular feminina de Denver cobre a pelve e os membros inferiores.
-
-| Crânio na TC feminina de 1 mm | Estruturas segmentadas na paciente s1380 |
-| --- | --- |
-| ![Reconstrução volumétrica frontal do crânio no aplicativo](docs/imagens/cranio-feminino-tc.png) | ![Ossos, músculos, vasos e órgãos da paciente s1380](docs/imagens/estruturas-femininas-tc.jpg) |
+Para estudar os nervos, abra a referência interna do corpo desejado e use **Nervos**. O filtro nervoso masculino reúne 580 malhas. O feminino no HRA reúne 362, incluindo regiões do encéfalo, medula, olhos e nervos ópticos. Em **Nervo vago e ramos · REVA**, há 44 trajetos de uma dissecção feminina, incluindo os vagos cervicotorácicos e os nervos laríngeos recorrentes. Os tubos indicam o trajeto medido; a espessura desenhada é ilustrativa. O esqueleto feminino inclui 14 trajetos didáticos bilaterais do ciático, femoral, tibial, fibular comum, mediano, ulnar e radial. Os trajetos têm posição e espessura aproximadas e cobrem os nervos principais desses membros. [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system) · [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/NBK554335/). A referência muscular feminina de Denver cobre a pelve e os membros inferiores.
 
 **Dados → Consultar terminologia anatômica (TA2)** abre os 7.297 registros da tabela de nomenclatura distribuída com o aplicativo. A consulta aceita nome em português, latim, inglês ou identificador, inclusive para termos sem representação 3D.
 

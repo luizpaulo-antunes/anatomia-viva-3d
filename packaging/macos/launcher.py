@@ -36,7 +36,7 @@ def verify_bundle() -> None:
     app.processEvents()
     for profile, references in REFERENCES.items():
         window.profile_selector.setCurrentIndex(window.profile_selector.findData(profile))
-        if window.ct_button.isVisible() != (profile == "feminino"):
+        if window.ct_action.isEnabled() != (profile == "feminino"):
             raise RuntimeError(f"Acesso às tomografias incorreto para {profile}.")
         for key, _label in references:
             window.reference_selector.setCurrentIndex(window.reference_selector.findData(key))

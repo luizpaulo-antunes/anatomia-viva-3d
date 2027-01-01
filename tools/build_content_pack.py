@@ -30,7 +30,7 @@ def coverage_metadata(resources: Path) -> dict:
     index = json.loads((resources / "reference_index.json").read_text(encoding="utf-8"))
     names = {
         "masculino": {"primary": "Z-Anatomy", "skin": "HRA skin-male"},
-        "feminino": {"primary": "HRA", "skeleton": "BoneHub", "muscles": "Denver",
+        "feminino": {"primary": "HRA", "skeleton": "BoneHub e trajetos didáticos de nervos", "muscles": "Denver",
                      "vagus": "REVA", "ct": "TotalSegmentator s1380", "hand": "VU hand"},
     }
     references = {

@@ -32,3 +32,23 @@ def test_female_reference_is_self_contained(load, count, prefix, system):
                  if s.name.endswith(" — lado direito")}
         assert left == right
         assert len(left) == 38
+
+
+def test_bilateral_limb_nerves_use_the_female_skeleton_frame():
+    from anatomia_app.references import load_reference
+
+    atlas = load_reference("feminino", "skeleton", None, 2000)
+    nerves = [item for item in atlas.structures if item.system == "Sistema nervoso"]
+    assert len(nerves) == 14 and atlas.structure_count == 157
+    assert set(atlas.meshes) == set(atlas.catalog) == set(atlas.colors)
+    for item in nerves:
+        assert item.anatomical_profile == "feminino"
+        assert dict(item.details)["Representação"].startswith("Trajeto didático")
+        side = item.id.rsplit("_", 1)[1]
+        mesh = atlas.meshes[item.id]
+        assert mesh.n_cells and np.isfinite(mesh.points).all()
+        assert (mesh.center[0] > 0.24) == (side == "esquerdo")
+    for side in ("esquerdo", "direito"):
+        sciatic = atlas.meshes[f"female_nerve_ciatico_{side}"]
+        tibial = atlas.meshes[f"female_nerve_tibial_{side}"]
+        assert abs(sciatic.bounds[4] - tibial.bounds[5]) < .005

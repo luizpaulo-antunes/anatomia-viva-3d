@@ -27,7 +27,7 @@ hdiutil verify -quiet "$image"
 hdiutil attach -quiet -nobrowse -readonly -mountpoint "$mount" "$image"
 mounted=1
 codesign --verify --strict --deep "$mount/$app"
-lipo -verify_arch "$arch" "$mount/$app/Contents/MacOS/AnatomiaViva3D"
+lipo "$mount/$app/Contents/MacOS/AnatomiaViva3D" -verify_arch "$arch"
 HOME="$smoke_home" ANATOMIA_3D_QUALIDADE=leve python -c \
     'import sys,subprocess; subprocess.run([sys.argv[1],"--verify-bundle"],check=True,timeout=600)' \
     "$mount/$app/Contents/MacOS/AnatomiaViva3D"
